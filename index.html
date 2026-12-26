@@ -38,6 +38,88 @@
     input, select, textarea { outline-color: #6B2418; }
   </style>
 </head>
+
+
+<!-- IMAGE LIGHTBOX -->
+<div id="imageLightbox"
+     style="display:none; position:fixed; inset:0; z-index:99999;
+            background:rgba(0,0,0,0.90); align-items:center;
+            justify-content:center; padding:20px;">
+
+  <button id="closeLightbox"
+          style="position:absolute; top:20px; right:30px;
+                 color:white; font-size:40px; border:none;
+                 background:none; cursor:pointer;">
+    &times;
+  </button>
+
+  <div style="text-align:center; max-width:100%;">
+    <img id="lightboxImage"
+         src=""
+         alt=""
+         style="max-width:100%; max-height:80vh;
+                object-fit:contain; border-radius:8px;">
+
+    <p id="lightboxTitle"
+       style="color:white; font-size:18px; margin-top:15px;">
+    </p>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const lightbox = document.getElementById("imageLightbox");
+  const previewImage = document.getElementById("lightboxImage");
+  const previewTitle = document.getElementById("lightboxTitle");
+  const closeButton = document.getElementById("closeLightbox");
+
+  // Select all material gallery images
+  const materialImages = document.querySelectorAll(".material-card img");
+
+  materialImages.forEach(function (img) {
+
+    img.style.cursor = "zoom-in";
+
+    img.addEventListener("click", function () {
+
+      previewImage.src = img.src;
+      previewImage.alt = img.alt;
+      previewTitle.textContent = img.alt;
+
+      lightbox.style.display = "flex";
+      document.body.style.overflow = "hidden";
+
+    });
+
+  });
+
+  // Close using X button
+  closeButton.addEventListener("click", function () {
+    lightbox.style.display = "none";
+    document.body.style.overflow = "";
+  });
+
+  // Close by clicking outside the image
+  lightbox.addEventListener("click", function (event) {
+    if (event.target === lightbox) {
+      lightbox.style.display = "none";
+      document.body.style.overflow = "";
+    }
+  });
+
+  // Close using Escape key
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+      lightbox.style.display = "none";
+      document.body.style.overflow = "";
+    }
+  });
+
+});
+</script>
+
+
 <body class="bg-sandstone text-charcoal font-sans antialiased selection:bg-maroon selection:text-white">
 
   <!-- HEADER: brand returns to homepage; Materials and Craftsmanship stay off the main nav -->
@@ -83,7 +165,7 @@
         <div class="lg:col-span-6 space-y-4 sm:space-y-5">
           <h1 class="font-serif text-3xl sm:text-5xl lg:text-[50px] font-bold text-maroon leading-[1.18]">Temple Construction, Mandirs &amp; Stone Craft</h1>
           <p class="text-base sm:text-lg text-charcoal/80 leading-relaxed max-w-2xl">
-            From complete <strong>temple construction and planning</strong> to customised <strong>home mandirs, murtis, stone and glass nameplates</strong>, we bring your ideas to life. We also provide <strong>AutoCAD 2D drawings, 3D views and project supervision</strong>, along with a range of decorative articles in <strong>GRC and fibre</strong>.
+            From complete <strong>temple construction and planning</strong> to customised <strong>home temples, murtis, stone and nameplates</strong>, we bring your ideas to life. We also provide <strong>AutoCAD 2D drawings, 3D views and project supervision</strong>, along with a range of decorative articles in <strong>GRC and FRP</strong>.
           </p>
           <div class="flex flex-wrap gap-3 pt-1">
             <a href="#creations" class="bg-maroon hover:bg-maroonDark text-white font-semibold px-6 py-3.5 rounded-lg shadow transition">Explore Our Work</a>
@@ -103,7 +185,7 @@
       <!-- TRUST HIGHLIGHTS STRIP: retained from the original website -->
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 sm:mt-14">
         <div class="grid grid-cols-2 md:grid-cols-4 gap-4 bg-sandstone/95 rounded-xl p-5 sm:p-6 border border-gold/25 shadow-sm text-center">
-          <div><p class="font-serif text-2xl font-bold text-maroon">1982</p><p class="text-xs sm:text-sm text-charcoal/75 mt-1">Established Family Legacy</p></div>
+          <div><p class="font-serif text-2xl font-bold text-maroon">1975</p><p class="text-xs sm:text-sm text-charcoal/75 mt-1">Established Family Legacy</p></div>
           <div><p class="font-serif text-xl sm:text-2xl font-bold text-maroon">Multiple</p><p class="text-xs sm:text-sm text-charcoal/75 mt-1">Materials &amp; Crafting Methods</p></div>
           <div><p class="font-serif text-xl sm:text-2xl font-bold text-maroon">Custom Work</p><p class="text-xs sm:text-sm text-charcoal/75 mt-1">Planned Around Your Needs</p></div>
           <div><p class="font-serif text-2xl font-bold text-maroon">Bilimora</p><p class="text-xs sm:text-sm text-charcoal/75 mt-1">Antaliya Workshop, Navsari</p></div>
@@ -117,31 +199,31 @@
         <div class="max-w-3xl mx-auto text-center mb-10 sm:mb-12">
           <span class="text-xs font-bold uppercase tracking-widest text-gold">Our Work</span>
           <h2 class="font-serif text-3xl sm:text-4xl font-bold text-maroon mt-2">Our Creations</h2>
-          <p class="text-charcoal/75 mt-3">A look at the temples, mandirs and handcrafted products we create.</p>
+          <p class="text-charcoal/75 mt-3">A look at the temples and handcrafted products we create.</p>
         </div>
 
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           <article class="soft-card bg-white rounded-2xl overflow-hidden border border-gold/25 shadow-sm flex flex-col">
             <img src="https://images.unsplash.com/photo-1609766857041-ed402ea8069a?auto=format&fit=crop&w=800&q=85" alt="Traditional temple architecture" class="w-full h-52 object-cover" loading="lazy">
-            <div class="p-5 flex-1"><h3 class="font-serif text-xl font-bold text-maroon">Temples &amp; Shikharas</h3><p class="text-sm text-charcoal/75 mt-2 leading-relaxed">Temple structures, shikharas, domes, pillars, torans and architectural elevations in stone, GRC and fibre.</p></div>
+            <div class="p-5 flex-1"><h3 class="font-serif text-xl font-bold text-maroon">Temples &amp; Shikharas</h3><p class="text-sm text-charcoal/75 mt-2 leading-relaxed">Temple structures, shikharas, domes, pillars, torans and architectural elevations in stone, GRC and FRP.</p></div>
             <div class="px-5 pb-5"><a class="text-sm font-bold text-maroon hover:text-gold" target="_blank" rel="noopener noreferrer" href="https://wa.me/917698961196?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20temples%20and%20shikharas.">Enquire about this work →</a></div>
           </article>
 
           <article class="soft-card bg-white rounded-2xl overflow-hidden border border-gold/25 shadow-sm flex flex-col">
             <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=85" alt="Custom home mandir" class="w-full h-52 object-cover" loading="lazy">
-            <div class="p-5 flex-1"><h3 class="font-serif text-xl font-bold text-maroon">Home Mandirs</h3><p class="text-sm text-charcoal/75 mt-2 leading-relaxed">Custom marble and stone ghar mandirs and pooja spaces, designed to suit your home, available space and preferences.</p></div>
+            <div class="p-5 flex-1"><h3 class="font-serif text-xl font-bold text-maroon">Home Temples</h3><p class="text-sm text-charcoal/75 mt-2 leading-relaxed">Custom marble and stone ghar mandirs and pooja spaces, designed to suit your home, available space and preferences.</p></div>
             <div class="px-5 pb-5"><a class="text-sm font-bold text-maroon hover:text-gold" target="_blank" rel="noopener noreferrer" href="https://wa.me/917698961196?text=Hello%2C%20I%20would%20like%20to%20discuss%20a%20custom%20home%20mandir.">Enquire about this work →</a></div>
           </article>
 
           <article class="soft-card bg-white rounded-2xl overflow-hidden border border-gold/25 shadow-sm flex flex-col">
             <img src="https://images.unsplash.com/photo-1567591414240-e9c1e59f3e06?auto=format&fit=crop&w=800&q=85" alt="Religious statue craftsmanship" class="w-full h-52 object-cover" loading="lazy">
-            <div class="p-5 flex-1"><h3 class="font-serif text-xl font-bold text-maroon">Murtis &amp; Stone Articles</h3><p class="text-sm text-charcoal/75 mt-2 leading-relaxed">Hindu and Jain murtis, Tulsi kyaras, deepstambhs, jalis, fountains and other decorative stone articles.</p></div>
+            <div class="p-5 flex-1"><h3 class="font-serif text-xl font-bold text-maroon">Murti &amp; Stone Articles</h3><p class="text-sm text-charcoal/75 mt-2 leading-relaxed">Hindu and Jain murtis, Tulsi kyaras, deepstambhs, jalis, fountains and other decorative stone articles.</p></div>
             <div class="px-5 pb-5"><a class="text-sm font-bold text-maroon hover:text-gold" target="_blank" rel="noopener noreferrer" href="https://wa.me/917698961196?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20murtis%20and%20stone%20articles.">Enquire about this work →</a></div>
           </article>
 
           <article class="soft-card bg-white rounded-2xl overflow-hidden border border-gold/25 shadow-sm flex flex-col">
             <img src="https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=800&q=85" alt="Custom stone and glass nameplate" class="w-full h-52 object-cover" loading="lazy">
-            <div class="p-5 flex-1"><h3 class="font-serif text-xl font-bold text-maroon">Takti &amp; Nameplates</h3><p class="text-sm text-charcoal/75 mt-2 leading-relaxed">Custom stone and glass nameplates, office plaques, inauguration stones and temple donor boards.</p></div>
+            <div class="p-5 flex-1"><h3 class="font-serif text-xl font-bold text-maroon">Stone Engraving &amp; Nameplates</h3><p class="text-sm text-charcoal/75 mt-2 leading-relaxed">Custom stone and glass nameplates, office plaques, inauguration stones and temple donor boards.</p></div>
             <div class="px-5 pb-5"><a class="text-sm font-bold text-maroon hover:text-gold" target="_blank" rel="noopener noreferrer" href="https://wa.me/917698961196?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20a%20custom%20stone%20or%20glass%20nameplate.">Enquire about this work →</a></div>
           </article>
         </div>
@@ -171,16 +253,16 @@
             <p class="text-sm text-charcoal/75 mt-2 leading-relaxed">On-site supervision and guidance during project execution to help work progress according to the planned design.</p>
           </article>
           <article class="soft-card rounded-xl bg-sandstone p-6 border border-gold/20">
-            <span class="text-gold text-2xl">04</span><h3 class="font-bold text-lg text-maroon mt-2">Custom Home Mandirs</h3>
-            <p class="text-sm text-charcoal/75 mt-2 leading-relaxed">Made-to-order home temples and pooja spaces planned around your available dimensions, design choices and requirements.</p>
+            <span class="text-gold text-2xl">04</span><h3 class="font-bold text-lg text-maroon mt-2">Custom Home Temples</h3>
+            <p class="text-sm text-charcoal/75 mt-2 leading-relaxed">Made-to-order home temples and pooja spaces planned according to your available dimensions, design choices and requirements.</p>
           </article>
           <article class="soft-card rounded-xl bg-sandstone p-6 border border-gold/20">
-            <span class="text-gold text-2xl">05</span><h3 class="font-bold text-lg text-maroon mt-2">GRC &amp; Fibre Articles</h3>
+            <span class="text-gold text-2xl">05</span><h3 class="font-bold text-lg text-maroon mt-2">Precast GRC &amp; FRP Products</h3>
             <p class="text-sm text-charcoal/75 mt-2 leading-relaxed">Decorative and architectural articles made using GRC and fibre, including design elements for temple and building projects.</p>
           </article>
           <article class="soft-card rounded-xl bg-sandstone p-6 border border-gold/20">
-            <span class="text-gold text-2xl">06</span><h3 class="font-bold text-lg text-maroon mt-2">Custom Stone &amp; Glass Work</h3>
-            <p class="text-sm text-charcoal/75 mt-2 leading-relaxed">Engraved nameplates, taktis, plaques and other customised work in granite, marble, sandstone and glass.</p>
+            <span class="text-gold text-2xl">06</span><h3 class="font-bold text-lg text-maroon mt-2">Custom Stone Engraving</h3>
+            <p class="text-sm text-charcoal/75 mt-2 leading-relaxed">Engraved nameplates, taktis, plaques and other customised work in granite, marble and sandstone.</p>
           </article>
         </div>
         <div class="text-center mt-8">
@@ -191,60 +273,284 @@
 
     
 <!-- MATERIALS -->
-<section id="materials" class="my-8 py-10 sm:py-12 bg-sandstone/95">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="grid lg:grid-cols-12 gap-6 lg:gap-10 items-center">
 
-      <div class="lg:col-span-4 max-w-xl">
-        <span class="text-[11px] font-bold uppercase tracking-widest text-gold">Materials</span>
-        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-maroon mt-1.5 leading-tight">
-          Different Materials for Different Needs
-        </h2>
-        <p class="text-sm leading-relaxed text-charcoal/75 mt-2">
-          We work with different materials depending on the design, location and project requirements.
+<!-- MATERIALS SECTION -->
+<section id="materials" class="bg-white py-16 md:py-20">
+  <div class="max-w-7xl mx-auto px-6">
+
+    <!-- Section Heading -->
+    <div class="text-center mb-12">
+      <p class="text-sm uppercase tracking-widest text-gold mb-3">
+        Quality Materials
+      </p>
+      <h2 class="text-3xl md:text-4xl font-semibold text-maroon">
+        Materials We Work With
+      </h2>
+      <p class="text-charcoal/70 mt-4 max-w-2xl mx-auto">
+        A selection of natural stones and architectural elements
+        used in our temple, mandir and custom craftsmanship projects.
+      </p>
+    </div>
+
+    <!-- Reusable gallery card style -->
+    <!-- MARBLES -->
+    <div class="mb-14">
+      <div class="mb-6 border-b border-gold/30 pb-3">
+        <h3 class="text-2xl font-semibold text-maroon">Marbles</h3>
+        <p class="text-sm text-charcoal/70 mt-1">
+          Origin: Primarily sourced from renowned marble regions of Rajasthan and Gujarat.
         </p>
       </div>
 
-      <div class="lg:col-span-8 grid grid-cols-2 sm:grid-cols-3 gap-3">
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
 
-        <div class="rounded-xl border border-gold/20 bg-white/90 px-3 py-3.5 shadow-sm">
-          <h3 class="text-sm font-semibold text-maroon">Natural Stone</h3>
-          <p class="text-xs text-charcoal/65 mt-1">Traditional temple work</p>
+        <div class="material-card">
+          <img src="makranapurewhite.png" alt="Makrana Pure White Marble" loading="lazy">
+          <h4>Makrana Pure White</h4>
+          <p>Makrana, Nagaur, Rajasthan</p>
         </div>
 
-        <div class="rounded-xl border border-gold/20 bg-white/90 px-3 py-3.5 shadow-sm">
-          <h3 class="text-sm font-semibold text-maroon">Marble</h3>
-          <p class="text-xs text-charcoal/65 mt-1">Mandirs and murtis</p>
+        <div class="material-card">
+          <img src="makranaalbetamarble.png" alt="Makrana Albeta Marble" loading="lazy">
+          <h4>Makrana Albeta Marble</h4>
+          <p>Makrana, Nagaur, Rajasthan</p>
         </div>
 
-        <div class="rounded-xl border border-gold/20 bg-white/90 px-3 py-3.5 shadow-sm">
-          <h3 class="text-sm font-semibold text-maroon">Sandstone</h3>
-          <p class="text-xs text-charcoal/65 mt-1">Carved architecture</p>
+        <div class="material-card">
+          <img src="makranadungrimarble.png" alt="Makrana Dungri Marble" loading="lazy">
+          <h4>Makrana Dungri Marble</h4>
+          <p>Dungri area, Makrana, Rajasthan</p>
         </div>
 
-        <div class="rounded-xl border border-gold/20 bg-white/90 px-3 py-3.5 shadow-sm">
-          <h3 class="text-sm font-semibold text-maroon">Cement &amp; GRC</h3>
-          <p class="text-xs text-charcoal/65 mt-1">Detailed designs and articles</p>
+        <div class="material-card">
+          <img src="makranaadangamarble.png" alt="Makrana Adanga Marble" loading="lazy">
+          <h4>Makrana Adanga Marble</h4>
+          <p>Makrana region, Rajasthan</p>
         </div>
 
-        <div class="rounded-xl border border-gold/20 bg-white/90 px-3 py-3.5 shadow-sm">
-          <h3 class="text-sm font-semibold text-maroon">Fibre</h3>
-          <p class="text-xs text-charcoal/65 mt-1">Lightweight creations</p>
+        <div class="material-card">
+          <img src="makranapinkmarble.png" alt="Makrana Pink Marble" loading="lazy">
+          <h4>Makrana Pink Marble</h4>
+          <p>Makrana, Nagaur, Rajasthan</p>
         </div>
 
-        <div class="rounded-xl border border-gold/20 bg-white/90 px-3 py-3.5 shadow-sm">
-          <h3 class="text-sm font-semibold text-maroon">Glass</h3>
-          <p class="text-xs text-charcoal/65 mt-1">Custom engraving work</p>
+        <div class="material-card">
+          <img src="ambajiwhitemarble.png" alt="Ambaji White Marble" loading="lazy">
+          <h4>Ambaji White Marble</h4>
+          <p>Ambaji region, Gujarat</p>
+        </div>
+
+        <div class="material-card">
+          <img src="rajnagarwhitemarble.png" alt="Rajnagar White Marble" loading="lazy">
+          <h4>Rajnagar White Marble</h4>
+          <p>Rajnagar, Rajsamand, Rajasthan</p>
+        </div>
+
+        <div class="material-card">
+          <img src="morwadwhitemarble.png" alt="Morwad White Marble" loading="lazy">
+          <h4>Morwad White Marble</h4>
+          <p>Morwad region, Rajasthan</p>
+        </div>
+
+        <div class="material-card">
+          <img src="banswarawhitemarble.png" alt="Banswara White Marble" loading="lazy">
+          <h4>Banswara White Marble</h4>
+          <p>Banswara, Rajasthan</p>
         </div>
 
       </div>
     </div>
+
+    <!-- SANDSTONES -->
+    <div class="mb-14">
+      <div class="mb-6 border-b border-gold/30 pb-3">
+        <h3 class="text-2xl font-semibold text-maroon">Sandstones</h3>
+        <p class="text-sm text-charcoal/70 mt-1">
+          Natural sandstone varieties known for their colours and textures.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+
+        <div class="material-card">
+          <img src="bansipaharpurpinksandstone.png" alt="Bansi Paharpur Pink Sandstone" loading="lazy">
+          <h4>Bansi Paharpur Pink Sandstone</h4>
+          <p>Bansi Paharpur, Bharatpur, Rajasthan</p>
+        </div>
+
+        <div class="material-card">
+          <img src="dholpur sandstone.png" alt="Dholpur Sandstone" loading="lazy">
+          <h4>Dholpur Sandstone</h4>
+          <p>Dholpur, Rajasthan</p>
+        </div>
+
+        <div class="material-card">
+          <img src="agraredsandstone.png" alt="Agra Red Sandstone" loading="lazy">
+          <h4>Agra Red Sandstone</h4>
+          <p>Agra region and eastern Rajasthan</p>
+        </div>
+
+        <div class="material-card">
+          <img src="jodhpursandstone.png" alt="Jodhpur Pink Sandstone" loading="lazy">
+          <h4>Jodhpur Pink Sandstone</h4>
+          <p>Jodhpur region, Rajasthan</p>
+        </div>
+
+        <div class="material-card">
+          <img src="jaisalmersandstone.png" alt="Jaisalmer Yellow Sandstone" loading="lazy">
+          <h4>Jaisalmer Yellow Sandstone</h4>
+          <p>Jaisalmer, Rajasthan</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- CEMENT ELEMENTS -->
+    <div class="mb-14">
+      <div class="mb-6 border-b border-gold/30 pb-3">
+        <h3 class="text-2xl font-semibold text-maroon">Cement Elements</h3>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+
+        <div class="material-card">
+          <img src="cementjalis.png" alt="Cement Jalis" loading="lazy">
+          <h4>Cement Jalis</h4>
+        </div>
+
+        <div class="material-card">
+          <img src="cementpillars.png" alt="Cement Pillars" loading="lazy">
+          <h4>Cement Pillars</h4>
+        </div>
+
+        <div class="material-card">
+          <img src="cementbrackets.png" alt="Cement Decorative Brackets" loading="lazy">
+          <h4>Cement Decorative Brackets</h4>
+        </div>
+
+        <div class="material-card">
+          <img src="cementdomes.png" alt="Cement Domes and Shikharas" loading="lazy">
+          <h4>Cement Domes and Shikharas</h4>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- GRC ELEMENTS -->
+    <div class="mb-14">
+      <div class="mb-6 border-b border-gold/30 pb-3">
+        <h3 class="text-2xl font-semibold text-maroon">GRC Elements</h3>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+
+        <div class="material-card">
+          <img src="images/materials/grc/grc-jali.jpg" alt="GRC Jali Panels" loading="lazy">
+          <h4>GRC Jali Panels</h4>
+        </div>
+
+        <div class="material-card">
+          <img src="images/materials/grc/grc-pillars.jpg" alt="GRC Pillars and Capitals" loading="lazy">
+          <h4>GRC Pillars and Capitals</h4>
+        </div>
+
+        <div class="material-card">
+          <img src="images/materials/grc/grc-cornices.jpg" alt="GRC Cornices and Mouldings" loading="lazy">
+          <h4>GRC Cornices and Mouldings</h4>
+        </div>
+
+        <div class="material-card">
+          <img src="images/materials/grc/grc-domes.jpg" alt="GRC Domes and Shikharas" loading="lazy">
+          <h4>GRC Domes and Shikharas</h4>
+        </div>
+
+        <div class="material-card">
+          <img src="images/materials/grc/grc-facade.jpg" alt="GRC Architectural Facade Panels" loading="lazy">
+          <h4>GRC Architectural Facade Panels</h4>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- FRP ELEMENTS -->
+    <div>
+      <div class="mb-6 border-b border-gold/30 pb-3">
+        <h3 class="text-2xl font-semibold text-maroon">FRP Elements</h3>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+
+        <div class="material-card">
+          <img src="images/materials/frp/frp-murtis.jpg" alt="FRP Murtis and Sculptures" loading="lazy">
+          <h4>FRP Murtis and Sculptures</h4>
+        </div>
+
+        <div class="material-card">
+          <img src="images/materials/frp/frp-domes.jpg" alt="FRP Domes and Shikharas" loading="lazy">
+          <h4>FRP Domes and Shikharas</h4>
+        </div>
+
+        <div class="material-card">
+          <img src="images/materials/frp/frp-pillars.jpg" alt="FRP Decorative Pillars" loading="lazy">
+          <h4>FRP Decorative Pillars</h4>
+        </div>
+
+      </div>
+    </div>
+
   </div>
 </section>
 
+<!-- MATERIAL CARD STYLING -->
+<style>
+  .material-card {
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid rgba(128, 76, 40, 0.15);
+    border-radius: 10px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .material-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.09);
+  }
+
+  .material-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .material-card h4 {
+    color: #6b2635;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 12px 12px 4px;
+  }
+
+  .material-card p {
+    color: #777;
+    font-size: 12px;
+    padding: 0 12px 13px;
+  }
+
+  @media (max-width: 640px) {
+    .material-card img {
+      height: 140px;
+    }
+
+    .material-card h4 {
+      font-size: 13px;
+    }
+  }
+</style>
+
+
 
 <!-- CRAFTSMANSHIP -->
-<section id="craftsmanship" class="my-8 py-10 sm:py-12 bg-sandstone/95 border-t border-gold/20">
+<section id="craftsmanship" class="my-8 py-10 sm:py-12 bg-sandstone/95">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="grid lg:grid-cols-12 gap-6 lg:gap-10 items-center">
 
@@ -262,25 +568,41 @@
 
         <div class="rounded-xl border border-gold/20 bg-white p-4 shadow-sm">
           <span class="text-xs font-bold text-gold tracking-wider">01</span>
-          <h3 class="font-semibold text-maroon text-sm mt-2">Discuss &amp; Plan</h3>
+          <h3 class="font-semibold text-maroon text-sm mt-2">Vision &amp; Plan</h3>
           <p class="text-xs leading-relaxed text-charcoal/70 mt-1.5">
-            Understand the requirements, dimensions and design.
+            Understanding your requirements and turning your ideas into a clear project plan.
           </p>
         </div>
 
         <div class="rounded-xl border border-gold/20 bg-white p-4 shadow-sm">
           <span class="text-xs font-bold text-gold tracking-wider">02</span>
-          <h3 class="font-semibold text-maroon text-sm mt-2">Make &amp; Finish</h3>
+          <h3 class="font-semibold text-maroon text-sm mt-2">Architectural Designing &amp; 3D Lookout</h3>
           <p class="text-xs leading-relaxed text-charcoal/70 mt-1.5">
-            Select suitable materials and create the work with care.
+            Preparing detailed 2D drawings and 3D views to visualise the final design.
           </p>
         </div>
 
         <div class="rounded-xl border border-gold/20 bg-white p-4 shadow-sm">
           <span class="text-xs font-bold text-gold tracking-wider">03</span>
+          <h3 class="font-semibold text-maroon text-sm mt-2">Selection of Material</h3>
+          <p class="text-xs leading-relaxed text-charcoal/70 mt-1.5">
+            Choosing suitable, quality materials according to the design, purpose and budget.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-gold/20 bg-white p-4 shadow-sm">
+          <span class="text-xs font-bold text-gold tracking-wider">04</span>
+          <h3 class="font-semibold text-maroon text-sm mt-2">Execution Accordingly</h3>
+          <p class="text-xs leading-relaxed text-charcoal/70 mt-1.5">
+            Bringing the approved design to life through skilled craftsmanship and proper supervision.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-gold/20 bg-white p-4 shadow-sm">
+          <span class="text-xs font-bold text-gold tracking-wider">05</span>
           <h3 class="font-semibold text-maroon text-sm mt-2">Deliver &amp; Support</h3>
           <p class="text-xs leading-relaxed text-charcoal/70 mt-1.5">
-            Coordinate delivery, fitting and project supervision.
+            Ensuring timely delivery, installation and assistance even after project completion.
           </p>
         </div>
 
