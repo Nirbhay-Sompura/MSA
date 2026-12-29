@@ -1,16 +1,19 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Meet Sompura Art</title>
-  <meta name="description" content="Meet Sompura Art, Antaliya, Bilimora, Gujarat. Temple construction, architectural planning, AutoCAD drawings, 3D views, supervision, custom home mandirs, murtis, GRC and fibre articles, and stone and glass nameplates." />
+  <meta name="description"
+    content="Meet Sompura Art, Antaliya, Bilimora, Gujarat. Temple construction, architectural planning, AutoCAD drawings, 3D views, supervision, custom home mandirs, murtis, GRC and fibre articles, and stone and glass nameplates." />
   <meta name="theme-color" content="#FAF7F2" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
 
   <script>
     tailwind.config = {
@@ -22,7 +25,7 @@
             gold: '#C6923A', goldLight: '#E5BE73', charcoal: '#22201E'
           },
           fontFamily: {
-            serif: ['Cinzel', 'serif'],
+            serif: ['Georgia', 'Times New Roman', 'serif'],
             sans: ['Plus Jakarta Sans', 'sans-serif']
           }
         }
@@ -30,94 +33,345 @@
     }
   </script>
   <style>
-    html { scroll-padding-top: 88px; }
-    .nav-link { transition: color .2s ease; }
-    .nav-link:hover { color: #6B2418; }
-    .soft-card { transition: transform .2s ease, box-shadow .2s ease; }
-    .soft-card:hover { transform: translateY(-3px); box-shadow: 0 14px 32px rgba(34,32,30,.09); }
-    input, select, textarea { outline-color: #6B2418; }
+    /* =================================
+   GLOBAL WEBSITE TYPOGRAPHY
+================================= */
+
+    /* Main page headings */
+    h1 {
+      font-family: Georgia, "Times New Roman", serif !important;
+      font-weight: 700 !important;
+    }
+
+    /* All section and card headings */
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-family: Georgia, "Times New Roman", serif !important;
+      font-weight: 400;
+    }
+
+    /* Body text and form controls */
+    body,
+    button,
+    input,
+    select,
+    textarea {
+      font-family: "Plus Jakarta Sans", sans-serif;
+    }
+
+    html {
+      scroll-padding-top: 88px;
+    }
+
+    .nav-link {
+      transition: color .2s ease;
+    }
+
+    .nav-link:hover {
+      color: #6B2418;
+    }
+
+    .soft-card {
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .soft-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 32px rgba(34, 32, 30, .09);
+    }
+
+    input,
+    select,
+    textarea {
+      outline-color: #6B2418;
+    }
+
+    .about-panel {
+      border: 1px solid rgba(198, 146, 58, .30);
+      background: linear-gradient(145deg, #fffdf9, #f5eee3);
+      cursor: pointer;
+    }
+
+    .about-open-icon {
+      transition: transform .2s ease, background .2s ease;
+    }
+
+    #openAboutModal:hover .about-open-icon {
+      transform: translateX(4px);
+      background: #4E180F;
+    }
+
+    .about-content-panel {
+      background: linear-gradient(145deg, #fffdf9, #f8f3eb);
+    }
+
+    #aboutModal {
+      overscroll-behavior: contain;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    .about-lang-btn {
+      border: 1px solid rgba(107, 36, 24, .22);
+      color: #6B2418;
+      padding: .5rem .9rem;
+      border-radius: 999px;
+      font-size: .8rem;
+      font-weight: 700;
+    }
+
+    .about-lang-btn.active {
+      background: #6B2418;
+      color: #fff;
+      border-color: #6B2418;
+    }
+
+    .about-copy {
+      line-height: 1.8;
+    }
+
+    .heritage-card {
+      background: #fff;
+      border: 1px solid rgba(198, 146, 58, .22);
+      border-radius: 1rem;
+      padding: 1.1rem;
+    }
+
+    .heritage-card h4 {
+      color: #6B2418;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.25rem;
+      font-weight: 400;
+    }
+
+    .photo-placeholder {
+      min-height: 230px;
+      background: linear-gradient(135deg, #e8ddcc, #f8f4ed);
+      border: 1px dashed rgba(107, 36, 24, .35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #6B2418;
+    }
+
+    #google_translate_element {
+      max-width: 130px;
+      overflow: hidden;
+    }
+
+    #google_translate_element select {
+      background: #fffdf9;
+      color: #6B2418;
+      border: 1px solid rgba(198, 146, 58, .45);
+      border-radius: 8px;
+      padding: 6px 7px;
+      font-size: 12px;
+      max-width: 130px;
+    }
+
+    .goog-te-gadget {
+      color: transparent !important;
+      font-size: 0 !important;
+    }
+
+    .goog-te-gadget .goog-te-combo {
+      color: #6B2418 !important;
+      margin: 0 !important;
+    }
+
+    .goog-logo-link,
+    .goog-te-gadget span {
+      display: none !important;
+    }
+
+    @media (max-width:640px) {
+      #google_translate_element {
+        max-width: 112px;
+      }
+    }
+
+    /* ABOUT US - TEMPLE STYLE GALLERY */
+
+    .temple-style-card {
+      background: #fff;
+      border: 1px solid rgba(198, 146, 58, .25);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .temple-style-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(34, 32, 30, .12);
+    }
+
+    .temple-style-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      transition: transform .35s ease;
+    }
+
+    .temple-style-card:hover img {
+      transform: scale(1.035);
+    }
+
+    .temple-style-card h4 {
+      color: #6B2418;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 18px;
+      font-weight: 400;
+    }
+
+    .temple-style-card p {
+      font-size: 13px;
+      color: rgba(34, 32, 30, .75);
+      line-height: 1.7;
+      margin-top: 8px;
+    }
+
+    .temple-style-card .style-region {
+      color: #B17B29;
+      font-weight: 700;
+      font-size: 11px;
+      margin-top: 5px;
+    }
+
+    @media(max-width:640px) {
+      .temple-style-card img {
+        height: 200px;
+      }
+    }
+
+    /* WHAT WE DO - SERVICE CARDS */
+    .service-card {
+      background: linear-gradient(145deg, #fffdf9, #f8f3eb);
+      border: 1px solid rgba(198, 146, 58, .25);
+      border-radius: 16px;
+      padding: 1.35rem;
+      box-shadow: 0 4px 14px rgba(34, 32, 30, .035);
+      transition: transform .22s ease, box-shadow .22s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 26px rgba(34, 32, 30, .09);
+    }
+
+    .service-icon {
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: left;
+      justify-content: left;
+      color: #C6923A;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 14px;
+    }
+
+    .service-card h3 {
+      color: #6B2418;
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 600;
+      font-size: 17px;
+      line-height: 1.4;
+    }
+
+    .service-card p {
+      color: rgba(34, 32, 30, .76);
+      font-size: 13px;
+      text-align: justify;
+      line-height: 1.8;
+      margin-top: 9px;
+    }
   </style>
 </head>
 
 
 <!-- IMAGE LIGHTBOX -->
-<div id="imageLightbox"
-     style="display:none; position:fixed; inset:0; z-index:99999;
+<div id="imageLightbox" style="display:none; position:fixed; inset:0; z-index:99999;
             background:rgba(0,0,0,0.90); align-items:center;
             justify-content:center; padding:20px;">
 
-  <button id="closeLightbox"
-          style="position:absolute; top:20px; right:30px;
+  <button id="closeLightbox" style="position:absolute; top:20px; right:30px;
                  color:white; font-size:40px; border:none;
                  background:none; cursor:pointer;">
     &times;
   </button>
 
   <div style="text-align:center; max-width:100%;">
-    <img id="lightboxImage"
-         src=""
-         alt=""
-         style="max-width:100%; max-height:80vh;
+    <img id="lightboxImage" src="" alt="" style="max-width:100%; max-height:80vh;
                 object-fit:contain; border-radius:8px;">
 
-    <p id="lightboxTitle"
-       style="color:white; font-size:18px; margin-top:15px;">
+    <p id="lightboxTitle" style="color:white; font-size:18px; margin-top:15px;">
     </p>
   </div>
 </div>
 
 <script>
-document.addEventListener("DOMContentLoaded", function () {
+  document.addEventListener("DOMContentLoaded", function () {
 
-  const lightbox = document.getElementById("imageLightbox");
-  const previewImage = document.getElementById("lightboxImage");
-  const previewTitle = document.getElementById("lightboxTitle");
-  const closeButton = document.getElementById("closeLightbox");
+    const lightbox = document.getElementById("imageLightbox");
+    const previewImage = document.getElementById("lightboxImage");
+    const previewTitle = document.getElementById("lightboxTitle");
+    const closeButton = document.getElementById("closeLightbox");
 
-  // Select all material gallery images
-  const materialImages = document.querySelectorAll(".material-card img");
+    // Select material gallery images and temple-style images in About Us.
+    const previewImages = document.querySelectorAll(".material-card img, .temple-style-card img");
 
-  materialImages.forEach(function (img) {
+    previewImages.forEach(function (img) {
+      img.style.cursor = "zoom-in";
 
-    img.style.cursor = "zoom-in";
+      img.addEventListener("click", function () {
+        previewImage.src = img.src;
+        previewImage.alt = img.alt;
+        previewTitle.textContent = img.alt;
+        lightbox.style.display = "flex";
+        document.body.style.overflow = "hidden";
+      });
+    });
 
-    img.addEventListener("click", function () {
+    // Close using X button
+    closeButton.addEventListener("click", function () {
+      lightbox.style.display = "none";
+      document.body.style.overflow = document.body.classList.contains("modal-open") ? "hidden" : "";
+    });
 
-      previewImage.src = img.src;
-      previewImage.alt = img.alt;
-      previewTitle.textContent = img.alt;
+    // Close by clicking outside the image
+    lightbox.addEventListener("click", function (event) {
+      if (event.target === lightbox) {
+        lightbox.style.display = "none";
+        document.body.style.overflow = document.body.classList.contains("modal-open") ? "hidden" : "";
+      }
+    });
 
-      lightbox.style.display = "flex";
-      document.body.style.overflow = "hidden";
-
+    // Close using Escape key
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        lightbox.style.display = "none";
+        document.body.style.overflow = document.body.classList.contains("modal-open") ? "hidden" : "";
+      }
     });
 
   });
+  function closeMobileMenu() {
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuButton = document.getElementById('menuButton');
 
-  // Close using X button
-  closeButton.addEventListener("click", function () {
-    lightbox.style.display = "none";
-    document.body.style.overflow = "";
-  });
+    mobileMenu.classList.add('hidden');
+    menuButton.setAttribute('aria-expanded', 'false');
+  }
 
-  // Close by clicking outside the image
-  lightbox.addEventListener("click", function (event) {
-    if (event.target === lightbox) {
-      lightbox.style.display = "none";
-      document.body.style.overflow = "";
-    }
-  });
-
-  // Close using Escape key
-  document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape") {
-      lightbox.style.display = "none";
-      document.body.style.overflow = "";
-    }
-  });
-
-});
 </script>
+
 
 
 <body class="bg-sandstone text-charcoal font-sans antialiased selection:bg-maroon selection:text-white">
@@ -126,34 +380,55 @@ document.addEventListener("DOMContentLoaded", function () {
   <header class="sticky top-0 z-50 bg-sandstone/95 backdrop-blur border-b border-gold/25 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-20 flex items-center justify-between gap-4">
       <a href="#home" class="flex items-center gap-3 shrink-0" aria-label="Meet Sompura Art homepage">
-        <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-lg bg-maroon flex items-center justify-center text-goldLight shadow-sm">
-          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-            <path d="M12 2L14 6H10L12 2Z"/><path d="M8 6H16L18 11H6L8 6Z"/><path d="M5 11H19L20 16H4L5 11Z"/><path d="M3 16H21V21H3V16Z"/><path d="M10 21V17H14V21"/>
+        <span
+          class="w-10 h-10 sm:w-11 sm:h-11 rounded-lg bg-maroon flex items-center justify-center text-goldLight shadow-sm">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            aria-hidden="true">
+            <path d="M12 2L14 6H10L12 2Z" />
+            <path d="M8 6H16L18 11H6L8 6Z" />
+            <path d="M5 11H19L20 16H4L5 11Z" />
+            <path d="M3 16H21V21H3V16Z" />
+            <path d="M10 21V17H14V21" />
           </svg>
         </span>
         <span>
-          <span class="font-serif text-base sm:text-xl font-bold tracking-wide text-maroon block leading-tight">MEET SOMPURA ART</span>
-          <span class="text-[10px] sm:text-xs uppercase tracking-widest text-charcoal/70 block">Bilimora • Gujarat</span>
+          <span class="font-serif text-base sm:text-xl font-bold tracking-wide text-maroon block leading-tight">MEET
+            SOMPURA ART</span>
+          <span class="text-[10px] sm:text-xs uppercase tracking-widest text-charcoal/70 block">Bilimora •
+            Gujarat</span>
         </span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-charcoal/85" aria-label="Main navigation">
-        <a href="#creations" class="nav-link">Our Creations</a>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-charcoal/85"
+        aria-label="Main navigation">
+        <a href="#" onclick="openAboutModal(); return false;" class="nav-link">About Us</a>
         <a href="#what-we-do" class="nav-link">What We Do</a>
-        <a href="#contact" class="nav-link">Contact</a>
+        <a href="#creations" class="nav-link">Our Creations</a>
+        <a href="#contact" class="nav-link">Contact Us</a>
       </nav>
 
-      <a href="#contact" class="hidden sm:inline-flex bg-maroon hover:bg-maroonDark text-white text-sm font-semibold px-4 py-2.5 rounded-lg shadow-sm transition">Get in Touch</a>
+      <a href="#contact"
+        class="hidden sm:inline-flex bg-maroon hover:bg-maroonDark text-white text-sm font-semibold px-4 py-2.5 rounded-lg shadow-sm transition">Get
+        in Touch</a>
 
-      <button id="menuButton" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-gold/40 text-maroon" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileMenu">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <button id="menuButton"
+        class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-gold/40 text-maroon"
+        aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileMenu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
       </button>
     </div>
-    <nav id="mobileMenu" class="hidden md:hidden border-t border-gold/20 bg-sandstone px-4 py-3" aria-label="Mobile navigation">
+    <nav id="mobileMenu" class="hidden md:hidden border-t border-gold/20 bg-sandstone px-4 py-3"
+      aria-label="Mobile navigation">
       <div class="max-w-7xl mx-auto flex flex-col gap-1 text-sm font-semibold">
-        <a href="#creations" class="mobile-link rounded-lg px-3 py-3 hover:bg-sandstoneDark">Our Creations</a>
+        <a href="#" onclick="openAboutModal(); closeMobileMenu(); return false;"
+          class="mobile-link rounded-lg px-3 py-3 hover:bg-sandstoneDark">
+          About Us
+        </a>
         <a href="#what-we-do" class="mobile-link rounded-lg px-3 py-3 hover:bg-sandstoneDark">What We Do</a>
-        <a href="#contact" class="mobile-link rounded-lg px-3 py-3 hover:bg-sandstoneDark">Contact</a>
+        <a href="#creations" class="mobile-link rounded-lg px-3 py-3 hover:bg-sandstoneDark">Our Creations</a>
+        <a href="#contact" class="mobile-link rounded-lg px-3 py-3 hover:bg-sandstoneDark">Contact Us</a>
       </div>
     </nav>
   </header>
@@ -163,20 +438,31 @@ document.addEventListener("DOMContentLoaded", function () {
     <section id="home" class="py-12 sm:py-16 lg:py-20 bg-white border-b border-gold/20">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         <div class="lg:col-span-6 space-y-4 sm:space-y-5">
-          <h1 class="font-serif text-3xl sm:text-5xl lg:text-[50px] font-bold text-maroon leading-[1.18]">Temple Construction, Mandirs &amp; Stone Craft</h1>
-          <p class="text-base sm:text-lg text-charcoal/80 leading-relaxed max-w-2xl">
-            From complete <strong>temple construction and planning</strong> to customised <strong>home temples, murtis, stone and nameplates</strong>, we bring your ideas to life. We also provide <strong>AutoCAD 2D drawings, 3D views and project supervision</strong>, along with a range of decorative articles in <strong>GRC and FRP</strong>.
+          <h1 class="font-sans text-3xl sm:text-5xl lg:text-[50px] text-maroon leading-[1.18]">Temple Construction &amp;
+            Stone Craft</h1>
+          <p class="text-justify text-base sm:text-lg text-charcoal/80 leading-relaxed max-w-2xl">
+            From complete <strong>temple construction and planning</strong> to customised <strong>home temples, murtis,
+              stone and nameplates</strong>, we bring your ideas to life. We also provide <strong>AutoCAD 2D drawings,
+              3D views and project supervision</strong>, along with a range of decorative articles in <strong>GRC and
+              FRP</strong>.
           </p>
           <div class="flex flex-wrap gap-3 pt-1">
-            <a href="#creations" class="bg-maroon hover:bg-maroonDark text-white font-semibold px-6 py-3.5 rounded-lg shadow transition">Explore Our Work</a>
-            <a href="https://wa.me/917698961196?text=Hello%20Meet%20Sompura%20Art%2C%20I%20visited%20your%20website%20and%20would%20like%20to%20discuss%20a%20requirement." target="_blank" rel="noopener noreferrer" class="border-2 border-maroon text-maroon hover:bg-maroon hover:text-white font-semibold px-6 py-3.5 rounded-lg transition">Chat on WhatsApp</a>
+            <a href="#creations"
+              class="bg-maroon hover:bg-maroonDark text-white font-semibold px-6 py-3.5 rounded-lg shadow transition">Explore
+              Our Work</a>
+            <a href="https://wa.me/917698961196?text=Hello%20Meet%20Sompura%20Art%2C%20I%20visited%20your%20website%20and%20would%20like%20to%20discuss%20a%20requirement."
+              target="_blank" rel="noopener noreferrer"
+              class="border-2 border-maroon text-maroon hover:bg-maroon hover:text-white font-semibold px-6 py-3.5 rounded-lg transition">Chat
+              on WhatsApp</a>
           </div>
         </div>
 
         <!-- Replace images/hero-work.jpg with the filename of your own best project photograph. -->
         <div class="lg:col-span-6">
           <div class="rounded-2xl overflow-hidden shadow-xl border-4 border-white bg-sandstoneDark">
-            <img src="images/hero-work.jpg" alt="A featured temple or handcrafted project by Meet Sompura Art" class="w-full h-[300px] sm:h-[420px] lg:h-[470px] object-cover" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1200&q=85';" />
+            <img src="images/hero-work.jpg" alt="A featured temple or handcrafted project by Meet Sompura Art"
+              class="w-full h-[300px] sm:h-[420px] lg:h-[470px] object-cover"
+              onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1200&q=85';" />
           </div>
           <p class="text-xs text-charcoal/55 mt-2 text-right">A selection of our work</p>
         </div>
@@ -184,433 +470,850 @@ document.addEventListener("DOMContentLoaded", function () {
 
       <!-- TRUST HIGHLIGHTS STRIP: retained from the original website -->
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 sm:mt-14">
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 bg-sandstone/95 rounded-xl p-5 sm:p-6 border border-gold/25 shadow-sm text-center">
-          <div><p class="font-serif text-2xl font-bold text-maroon">1975</p><p class="text-xs sm:text-sm text-charcoal/75 mt-1">Established Family Legacy</p></div>
-          <div><p class="font-serif text-xl sm:text-2xl font-bold text-maroon">Multiple</p><p class="text-xs sm:text-sm text-charcoal/75 mt-1">Materials &amp; Crafting Methods</p></div>
-          <div><p class="font-serif text-xl sm:text-2xl font-bold text-maroon">Custom Work</p><p class="text-xs sm:text-sm text-charcoal/75 mt-1">Planned Around Your Needs</p></div>
-          <div><p class="font-serif text-2xl font-bold text-maroon">Bilimora</p><p class="text-xs sm:text-sm text-charcoal/75 mt-1">Antaliya Workshop, Navsari</p></div>
+        <div
+          class="grid grid-cols-2 md:grid-cols-4 gap-4 bg-sandstone/95 rounded-xl p-5 sm:p-6 border border-gold/25 shadow-sm text-center">
+          <div>
+            <p class="font-serif text-2xl font-bold text-maroon">1975</p>
+            <p class="text-xs sm:text-sm text-charcoal/75 mt-1">Established Family Legacy</p>
+          </div>
+          <div>
+            <p class="font-serif text-xl sm:text-2xl font-bold text-maroon">Multiple</p>
+            <p class="text-xs sm:text-sm text-charcoal/75 mt-1">Materials &amp; Crafting Methods</p>
+          </div>
+          <div>
+            <p class="font-serif text-xl sm:text-2xl font-bold text-maroon">Custom Work</p>
+            <p class="text-xs sm:text-sm text-charcoal/75 mt-1">Planned Around Your Needs</p>
+          </div>
+          <div>
+            <p class="font-serif text-2xl font-bold text-maroon">Bilimora</p>
+            <p class="text-xs sm:text-sm text-charcoal/75 mt-1">Antaliya Workshop, Navsari</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT US PREVIEW -->
+    <section id="about" class="py-10 sm:py-14 bg-[#F2EBDD] border-y border-gold/20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <button id="openAboutModal" type="button"
+          class="about-panel w-full rounded-2xl shadow-sm px-5 sm:px-8 py-6 sm:py-8 flex items-center justify-between gap-4 text-left transition hover:-translate-y-1 hover:shadow-lg">
+          <span>
+            <span class="block text-[11px] my-4 font-bold uppercase tracking-[.22em] text-gold">Our Roots • Our
+              Work</span>
+            <span class="block font-serif text-3xl sm:text-4xl font-bold text-maroon mt-1">About Us</span>
+            <span class="block text-sm sm:text-base text-charcoal/70 mt-2">Discover the Sompura tradition and the story
+              of Meet Sompura Art.</span>
+            <span class="inline-flex items-center gap-2 mt-4 text-sm font-semibold text-maroon">Explore About Us <span
+                aria-hidden="true">→</span></span>
+          </span>
+          <span
+            class="about-open-icon shrink-0 w-11 h-11 rounded-full bg-maroon text-white flex items-center justify-center text-2xl"
+            aria-hidden="true">→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ABOUT US MODAL: opens in the same separate-view style as Our Creations and Materials -->
+    <div id="aboutModal" class="fixed top-20 inset-x-0 bottom-0 z-[40] hidden bg-sandstone overflow-y-auto"
+      role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle">
+      <div class="min-h-full">
+        <!-- ABOUT US NAVIGATION BAR -->
+        <div class="sticky top-0 z-30 bg-sandstone/95 backdrop-blur border-b border-gold/25 shadow-sm">
+
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+
+            <!-- BRAND: CLICK TO RETURN HOME -->
+            <a href="#home" onclick="navigateFromAbout('#home'); return false;"
+              class="text-maroon font-bold text-sm sm:text-lg tracking-wide" aria-label="Meet Sompura Art - Homepage">
+
+              MEET SOMPURA ART
+
+            </a>
+
+            <!-- ABOUT US NAVIGATION LINKS -->
+            <nav class="flex flex-wrap items-center gap-4 sm:gap-7 text-xs sm:text-sm font-semibold text-charcoal/85"
+              aria-label="About Us navigation">
+
+              <a href="#what-we-do" onclick="navigateFromAbout('#what-we-do'); return false;" class="nav-link">
+                What We Do
+              </a>
+
+              <a href="#creations" onclick="navigateFromAbout('#creations'); return false;" class="nav-link">
+                Our Creations
+              </a>
+
+              <a href="#contact" onclick="navigateFromAbout('#contact'); return false;" class="nav-link">
+                Contact Us
+              </a>
+
+            </nav>
+
+          </div>
+
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+          <div class="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
+            <span class="text-xs font-bold uppercase tracking-widest text-gold">Our Roots • Our Work</span>
+            <h2 id="aboutModalTitle" class="font-serif text-3xl sm:text-4xl font-bold text-maroon mt-3">About Us</h2>
+            <p class="text-charcoal/75 mt-3 leading-relaxed">Discover the Sompura tradition and the story of Meet
+              Sompura Art.</p>
+          </div>
+          <div class="about-content-panel rounded-2xl border border-gold/25 bg-white/70 p-4 sm:p-7 lg:p-9 shadow-sm">
+            <div id="about-en" class="about-language-panel">
+              <div class="max-w-4xl">
+                <p class="text-[11px] uppercase tracking-[.2em] text-gold font-bold">A living architectural tradition
+                </p>
+                <h3 class="font-serif text-3xl sm:text-4xl text-maroon font-bold mt-1">The Sompura Community</h3>
+                <p class="text-justify about-copy text-sm sm:text-base text-charcoal/80 mt-3">The Sompuras are a traditional
+                  community of temple architects and master craftspeople from western India, with historic roots
+                  associated with Prabhas Patan (Somnath) in Gujarat. Across generations, many Sompura families have
+                  carried forward knowledge of temple planning, proportions, stone carving and the principles found in
+                  Vastu and Shilpa Shastra. Their work has never been only about building with stone: it brings together
+                  design, craftsmanship, devotion and the needs of the people who use a temple.</p>
+                <p class="text-justify about-copy text-sm sm:text-base text-charcoal/80 mt-3">Today, this tradition continues in a
+                  changing world. Architects and craftspeople combine inherited knowledge with contemporary drawings,
+                  engineering, digital design and modern construction methods. The practice is not frozen in the past;
+                  it adapts while keeping the character and meaning of traditional temple architecture in view.</p>
+              </div>
+
+              <div class="mt-8">
+                <h3 class="font-serif text-2xl sm:text-3xl text-maroon font-bold">Temple styles through time</h3>
+                <p class="text-sm text-charcoal/70 mt-1 max-w-3xl">India has many regional temple traditions. These are
+                  selected examples rather than a single fixed list of styles.</p>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-5">
+
+                  <!-- 1. NAGARA -->
+                  <article class="temple-style-card">
+                    <img src="images/styles/nagara.jpg" alt="Nagara temple architecture" loading="lazy">
+                    <div class="p-4">
+                      <h4>Nagara</h4>
+                      <p class="style-region">North and much of western India</p>
+                      <p>Known for its rising curvilinear shikhara. It developed in many regional forms across northern
+                        India.</p>
+                    </div>
+                  </article>
+
+                  <!-- 2. DRAVIDA -->
+                  <article class="temple-style-card">
+                    <img src="images/styles/dravida.jpg" alt="Dravida temple architecture" loading="lazy">
+                    <div class="p-4">
+                      <h4>Dravida</h4>
+                      <p class="style-region">Southern India</p>
+                      <p>Often features tiered pyramidal vimanas, enclosed temple complexes and monumental gateways.</p>
+                    </div>
+                  </article>
+
+                  <!-- 3. VESARA -->
+                  <article class="temple-style-card">
+                    <img src="images/styles/vesara.jpg" alt="Vesara temple architecture" loading="lazy">
+                    <div class="p-4">
+                      <h4>Vesara</h4>
+                      <p class="style-region">Deccan region</p>
+                      <p>A Deccan temple tradition combining or reinterpreting features associated with northern and
+                        southern styles.</p>
+                    </div>
+                  </article>
+
+                  <!-- 4. MARU-GURJARA -->
+                  <article class="temple-style-card">
+                    <img src="images/styles/maru-gurjara.jpg" alt="Maru Gurjara temple architecture" loading="lazy">
+                    <div class="p-4">
+                      <h4>Maru-Gurjara / Solanki</h4>
+                      <p class="style-region">Gujarat and Rajasthan</p>
+                      <p>Recognised for richly carved stone, detailed pillars, ornate ceilings and carefully composed
+                        temple forms.</p>
+                    </div>
+                  </article>
+
+                  <!-- 5. KALINGA -->
+                  <article class="temple-style-card">
+                    <img src="images/styles/kalinga.jpg" alt="Kalinga temple architecture" loading="lazy">
+                    <div class="p-4">
+                      <h4>Kalinga</h4>
+                      <p class="style-region">Odisha</p>
+                      <p>Features distinctive rekha deul towers, halls and sculptural decoration.</p>
+                    </div>
+                  </article>
+
+                  <!-- 6. HOYSALA & CHALUKYAN -->
+                  <article class="temple-style-card">
+                    <img src="images/styles/hoysala-chalukyan.jpg" alt="Hoysala and Chalukyan temple architecture"
+                      loading="lazy">
+                    <div class="p-4">
+                      <h4>Hoysala &amp; Chalukyan</h4>
+                      <p class="style-region">Karnataka and the Deccan</p>
+                      <p>Known for detailed stone carving, complex plans, lathe-turned pillars and richly decorated
+                        surfaces.</p>
+                    </div>
+                  </article>
+
+                  <!-- 7. KERALA -->
+                  <article class="temple-style-card">
+                    <img src="images/styles/kerala.jpg" alt="Kerala temple architecture" loading="lazy">
+                    <div class="p-4">
+                      <h4>Kerala</h4>
+                      <p class="style-region">Kerala and the southwest coast</p>
+                      <p>Often uses sloping tiled roofs, timber construction and forms suited to the region's heavy
+                        monsoon climate.</p>
+                    </div>
+                  </article>
+
+                  <!-- 8. BENGAL -->
+                  <article class="temple-style-card">
+                    <img src="images/styles/bengal.jpg" alt="Bengal temple architecture" loading="lazy">
+                    <div class="p-4">
+                      <h4>Bengal</h4>
+                      <p class="style-region">Bengal region</p>
+                      <p>Includes curved-roof forms and terracotta decoration shaped by local building traditions.</p>
+                    </div>
+                  </article>
+
+                  <!-- 9. HIMALAYAN -->
+                  <article class="temple-style-card">
+                    <img src="images/styles/himalayan.jpg" alt="Himalayan temple architecture" loading="lazy">
+                    <div class="p-4">
+                      <h4>Himalayan</h4>
+                      <p class="style-region">Himalayan regions</p>
+                      <p>Many regional temples combine timber and stone, with sloping roofs designed for local weather
+                        and terrain.</p>
+                    </div>
+                  </article>
+
+                </div>
+                <div class="mt-5 rounded-xl bg-white/75 border border-gold/20 p-4 sm:p-5">
+                  <h4 class="font-serif text-xl text-maroon font-bold">What is being built today?</h4>
+                  <p class="text-justify text-sm text-charcoal/75 mt-2 leading-relaxed">There is no single style that is “the trend”
+                    across India. New temples commonly draw on Nagara and Maru-Gurjara forms in the north and west,
+                    Dravida forms in the south, and established Jain, Swaminarayan and other regional traditions. Many
+                    projects adapt these languages to present-day requirements using CAD drawings, 3D visualisation,
+                    structural engineering and a wider choice of stone and architectural materials.</p>
+                </div>
+              </div>
+
+              <div class="mt-9 grid lg:grid-cols-12 gap-6 items-start">
+                <div class="lg:col-span-7">
+                  <p class="text-[11px] uppercase tracking-[.2em] text-gold font-bold">From tradition to today's work
+                  </p>
+                  <h3 class="font-serif text-3xl sm:text-4xl text-maroon font-bold mt-1">Meet Sompura Art</h3>
+                  <p class="text-justify about-copy text-sm sm:text-base text-charcoal/80 mt-3">Meet Sompura Art is a family-led firm
+                    based in the Antaliya–Bilimora area of Navsari district, Gujarat. The website records a family
+                    legacy dating to 1975, with a workshop serving customers from the region and beyond. The work brings
+                    traditional stone and temple craftsmanship together with practical design and project support.</p>
+                  <p class="text-justify about-copy text-sm sm:text-base text-charcoal/80 mt-3">Today, the firm works on temple
+                    construction and planning, custom home mandirs, murtis and stone articles, stone and glass
+                    nameplates, and decorative elements in cement, GRC and FRP. It also offers AutoCAD 2D drawings, 3D
+                    views and project supervision—helping customers move from an initial idea to a finished product.</p>
+                  <p class="text-justify about-copy text-sm sm:text-base text-charcoal/80 mt-3">The aim is straightforward:
+                    understand each customer's requirement, suggest suitable designs and materials, and deliver
+                    carefully crafted work with clear communication.</p>
+                </div>
+                <div class="lg:col-span-5 grid sm:grid-cols-2 gap-3">
+                  <div>
+                    <div class="photo-placeholder rounded-xl overflow-hidden">
+                      <div class="p-4"><span class="text-3xl">♙</span>
+                        <p class="font-semibold mt-2">Owner / Family Photo</p>
+                        <p class="text-xs mt-1">Add your image as <code>images/owner.jpg</code></p>
+                      </div>
+                    </div>
+                    <p class="text-xs text-charcoal/60 mt-2">A short introduction to the owner can be added here.</p>
+                  </div>
+                  <div>
+                    <div class="photo-placeholder rounded-xl overflow-hidden">
+                      <div class="p-4"><span class="text-3xl">⌂</span>
+                        <p class="font-semibold mt-2">Workshop / Shop Photo</p>
+                        <p class="text-xs mt-1">Add your image as <code>images/workshop.jpg</code></p>
+                      </div>
+                    </div>
+                    <p class="text-xs text-charcoal/60 mt-2">Show the workshop, team or making process.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-8">
+                <h3 class="font-serif text-2xl sm:text-3xl text-maroon font-bold">Landmark references in the Sompura
+                  tradition</h3>
+                <p class="text-justify text-sm text-charcoal/70 mt-1 max-w-3xl">These are notable references connected with the wider
+                  Sompura architectural tradition—not a claim that they were executed by Meet Sompura Art.</p>
+                <div class="grid sm:grid-cols-2 gap-3 mt-4">
+                  <article class="heritage-card">
+                    <h4>Somnath Temple, Gujarat</h4>
+                    <p class="text-justify text-sm text-charcoal/75 mt-2">The modern reconstruction of Somnath, inaugurated in 1951,
+                      is closely associated with Sompura architect Prabhashankar Oghadbhai Sompura, who served as its
+                      chief architect.</p>
+                  </article>
+                  <article class="heritage-card">
+                    <h4>Ram Mandir, Ayodhya</h4>
+                    <p class="text-justify text-sm text-charcoal/75 mt-2">The temple's traditional Nagara-style design is associated
+                      with veteran Sompura temple architect Chandrakant B. Sompura and his family's architectural
+                      practice.</p>
+                  </article>
+                </div>
+              </div>
+            </div>
+            <div class="mt-8 pt-5 border-t border-gold/20 text-xs text-charcoal/60">
+              <p><strong>Research note:</strong> The community history and architectural overview are based on published
+                academic research. Regional styles overlap, and current temple projects use different traditions
+                according to region, patron preference and design brief.</p>
+              <p class="mt-2">Further reading: <a class="underline text-maroon"
+                  href="https://orca.cardiff.ac.uk/id/eprint/94669/" target="_blank" rel="noopener">Cardiff University
+                  research on hereditary Sompura architects</a> · <a class="underline text-maroon"
+                  href="https://egyankosh.ac.in/bitstream/123456789/60112/1/Unit-26%20Monuments%20and%20Museums.pdf"
+                  target="_blank" rel="noopener">IGNOU: Major temple styles</a> · <a class="underline text-maroon"
+                  href="https://architexturez.net/doc/az-cf-199036" target="_blank" rel="noopener">Rabindra Vasavada:
+                  Sompura master builders</a></p>
+            </div>
+          </div>
+          <div class="text-center mt-10 sm:mt-14">
+            <button type="button" onclick="closeAboutModal()"
+              class="inline-flex items-center gap-2 border border-maroon text-maroon hover:bg-maroon hover:text-white px-6 py-3 rounded-lg font-semibold transition">&larr;
+              Back to Home</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WHAT WE DO -->
+    <section id="what-we-do" class="py-14 sm:py-20 bg-white border-y border-gold/20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center mb-9 sm:mb-12">
+          <span class="text-xs font-bold uppercase tracking-[.22em] text-gold">Our Services</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-maroon mt-2">What We Do</h2>
+          <p class="text-charcoal/70 text-sm sm:text-base leading-relaxed mt-3">
+            From the first design discussion to the finished work, we help bring temple, home mandir and custom
+            stonework ideas to life.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <article class="service-card">
+            <div class="service-icon">01</div>
+            <h3>Temple Construction</h3>
+            <p>Complete temple construction, from understanding the requirement and planning the structure to execution
+              and finishing.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">02</div>
+            <h3>Architectural Planning &amp; Design</h3>
+            <p>Temple planning with AutoCAD 2D drawings, layouts and 3D views to help visualise the proposed design
+              before work begins.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">03</div>
+            <h3>Custom Home Mandirs</h3>
+            <p>Customised mandirs for homes, designed according to available space, preferred style, material and
+              budget.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">04</div>
+            <h3>Stonework &amp; Murtis</h3>
+            <p>Stone articles, god statues, carved elements and customised stone or glass nameplates made to suit your
+              requirements.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">05</div>
+            <h3>Cement, GRC &amp; FRP Elements</h3>
+            <p>Decorative jalis, pillars, brackets, domes, shikharas, facade elements and other architectural or
+              decorative articles.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">06</div>
+            <h3>Project Supervision</h3>
+            <p>Guidance and supervision during project execution to help ensure the approved design and requirements are
+              followed.</p>
+          </article>
+        </div>
+
+        <div class="text-center mt-9">
+          <a href="#contact"
+            class="inline-flex items-center justify-center bg-maroon hover:bg-maroonDark text-white font-semibold px-6 py-3 rounded-lg transition">
+            Discuss Your Requirement
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CRAFTSMANSHIP -->
+    <section id="craftsmanship" class="my-8 py-10 sm:py-12 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+
+          <div class="lg:col-span-4 max-w-xl">
+            <span class="text-[11px] font-bold uppercase tracking-widest text-gold">Craftsmanship</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-maroon mt-1.5 leading-tight">
+              From Your Idea to Finished Work
+            </h2>
+            <p class="text-sm leading-relaxed text-charcoal/75 mt-2">
+              Every project moves through careful planning, creation and support to bring your requirements to life.
+            </p>
+          </div>
+
+          <div class="lg:col-span-8 grid sm:grid-cols-3 gap-3">
+
+            <div class="rounded-xl border border-gold/20 bg-white p-4 shadow-sm">
+              <span class="text-xs font-bold text-gold tracking-wider">01</span>
+              <h3 class="font-semibold text-maroon text-sm mt-2">Vision &amp; Plan</h3>
+              <p class="text-justify text-xs leading-relaxed text-charcoal/70 mt-1.5">
+                Understanding your requirements and turning your ideas into a clear project plan.
+              </p>
+            </div>
+
+            <div class="rounded-xl border border-gold/20 bg-white p-4 shadow-sm">
+              <span class="text-xs font-bold text-gold tracking-wider">02</span>
+              <h3 class="font-semibold text-maroon text-sm mt-2">Architectural Designing &amp; 3D Lookout</h3>
+              <p class="text-justify text-xs leading-relaxed text-charcoal/70 mt-1.5">
+                Preparing detailed 2D drawings and 3D views to visualise the final design.
+              </p>
+            </div>
+
+            <div class="rounded-xl border border-gold/20 bg-white p-4 shadow-sm">
+              <span class="text-xs font-bold text-gold tracking-wider">03</span>
+              <h3 class="font-semibold text-maroon text-sm mt-2">Selection of Material</h3>
+              <p class="text-justify text-xs leading-relaxed text-charcoal/70 mt-1.5">
+                Choosing suitable, quality materials according to the design, purpose and budget.
+              </p>
+            </div>
+
+            <div class="rounded-xl border border-gold/20 bg-white p-4 shadow-sm">
+              <span class="text-xs font-bold text-gold tracking-wider">04</span>
+              <h3 class="font-semibold text-maroon text-sm mt-2">Execution Accordingly</h3>
+              <p class="text-justify text-xs leading-relaxed text-charcoal/70 mt-1.5">
+                Bringing the approved design to life through skilled craftsmanship and proper supervision.
+              </p>
+            </div>
+
+            <div class="rounded-xl border border-gold/20 bg-white p-4 shadow-sm">
+              <span class="text-xs font-bold text-gold tracking-wider">05</span>
+              <h3 class="font-semibold text-maroon text-sm mt-2">Deliver &amp; Support</h3>
+              <p class="text-justify text-xs leading-relaxed text-charcoal/70 mt-1.5">
+                Ensuring timely delivery, installation and assistance even after project completion.
+              </p>
+            </div>
+
+          </div>
         </div>
       </div>
     </section>
 
     <!-- OUR CREATIONS -->
-    <section id="creations" class="py-14 sm:py-20">
+    <section id="creations" class="py-14 sm:py-20 bg-sandstone/95">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-3xl mx-auto text-center mb-10 sm:mb-12">
-          <span class="text-xs font-bold uppercase tracking-widest text-gold">Our Work</span>
-          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-maroon mt-2">Our Creations</h2>
-          <p class="text-charcoal/75 mt-3">A look at the temples and handcrafted products we create.</p>
+
+        <div class="max-w-5xl mx-auto text-center mb-10 sm:mb-12">
+          <span class="text-xs font-bold uppercase tracking-widest text-gold">
+            Our Work
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-maroon mt-2">
+            Our Creations
+          </h2>
+          <p class="text-charcoal/75 mt-3">
+            Explore our collection of temple architecture, handcrafted stonework and creations shaped by traditional
+            craftsmanship.
+          </p>
         </div>
 
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <article class="soft-card bg-white rounded-2xl overflow-hidden border border-gold/25 shadow-sm flex flex-col">
-            <img src="https://images.unsplash.com/photo-1609766857041-ed402ea8069a?auto=format&fit=crop&w=800&q=85" alt="Traditional temple architecture" class="w-full h-52 object-cover" loading="lazy">
-            <div class="p-5 flex-1"><h3 class="font-serif text-xl font-bold text-maroon">Temples &amp; Shikharas</h3><p class="text-sm text-charcoal/75 mt-2 leading-relaxed">Temple structures, shikharas, domes, pillars, torans and architectural elevations in stone, GRC and FRP.</p></div>
-            <div class="px-5 pb-5"><a class="text-sm font-bold text-maroon hover:text-gold" target="_blank" rel="noopener noreferrer" href="https://wa.me/917698961196?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20temples%20and%20shikharas.">Enquire about this work →</a></div>
-          </article>
+        <!-- CREATION CARDS: Generated by JavaScript -->
+        <div id="creationCards" class="grid sm:grid-cols-2 lg:grid-cols-2 gap-6 lg:gap-8">
+        </div>
 
-          <article class="soft-card bg-white rounded-2xl overflow-hidden border border-gold/25 shadow-sm flex flex-col">
-            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=85" alt="Custom home mandir" class="w-full h-52 object-cover" loading="lazy">
-            <div class="p-5 flex-1"><h3 class="font-serif text-xl font-bold text-maroon">Home Temples</h3><p class="text-sm text-charcoal/75 mt-2 leading-relaxed">Custom marble and stone ghar mandirs and pooja spaces, designed to suit your home, available space and preferences.</p></div>
-            <div class="px-5 pb-5"><a class="text-sm font-bold text-maroon hover:text-gold" target="_blank" rel="noopener noreferrer" href="https://wa.me/917698961196?text=Hello%2C%20I%20would%20like%20to%20discuss%20a%20custom%20home%20mandir.">Enquire about this work →</a></div>
-          </article>
+      </div>
+    </section>
 
-          <article class="soft-card bg-white rounded-2xl overflow-hidden border border-gold/25 shadow-sm flex flex-col">
-            <img src="https://images.unsplash.com/photo-1567591414240-e9c1e59f3e06?auto=format&fit=crop&w=800&q=85" alt="Religious statue craftsmanship" class="w-full h-52 object-cover" loading="lazy">
-            <div class="p-5 flex-1"><h3 class="font-serif text-xl font-bold text-maroon">Murti &amp; Stone Articles</h3><p class="text-sm text-charcoal/75 mt-2 leading-relaxed">Hindu and Jain murtis, Tulsi kyaras, deepstambhs, jalis, fountains and other decorative stone articles.</p></div>
-            <div class="px-5 pb-5"><a class="text-sm font-bold text-maroon hover:text-gold" target="_blank" rel="noopener noreferrer" href="https://wa.me/917698961196?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20murtis%20and%20stone%20articles.">Enquire about this work →</a></div>
-          </article>
 
-          <article class="soft-card bg-white rounded-2xl overflow-hidden border border-gold/25 shadow-sm flex flex-col">
-            <img src="https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=800&q=85" alt="Custom stone and glass nameplate" class="w-full h-52 object-cover" loading="lazy">
-            <div class="p-5 flex-1"><h3 class="font-serif text-xl font-bold text-maroon">Stone Engraving &amp; Nameplates</h3><p class="text-sm text-charcoal/75 mt-2 leading-relaxed">Custom stone and glass nameplates, office plaques, inauguration stones and temple donor boards.</p></div>
-            <div class="px-5 pb-5"><a class="text-sm font-bold text-maroon hover:text-gold" target="_blank" rel="noopener noreferrer" href="https://wa.me/917698961196?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20a%20custom%20stone%20or%20glass%20nameplate.">Enquire about this work →</a></div>
-          </article>
+    <!-- CREATION COLLECTION MODAL -->
+    <div id="creationModal" class="fixed top-20 inset-x-0 bottom-0 z-[40] hidden bg-sandstone overflow-y-auto">
+
+      <div class="min-h-screen">
+
+        <!-- Modal top bar -->
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+
+          <!-- Modal heading -->
+          <div class="text-center max-w-3xl mx-auto mb-10">
+            <span class="text-xs font-bold uppercase tracking-widest text-gold">
+              Our Portfolio
+            </span>
+
+            <h2 id="creationModalTitle" class="font-serif text-3xl sm:text-4xl font-bold text-maroon mt-3">
+            </h2>
+
+            <p id="creationModalDescription" class="text-charcoal/75 mt-3 leading-relaxed">
+            </p>
+          </div>
+
+          <!-- Projects / photo gallery -->
+          <div id="creationModalContent"></div>
+
+          <div class="text-center mt-14">
+            <button onclick="closeCreationModal()"
+              class="inline-flex items-center gap-2 border border-maroon text-maroon hover:bg-maroon hover:text-white px-6 py-3 rounded-lg font-semibold transition">
+              &larr; Back to Our Creations
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+
+    <!-- FULL-SCREEN IMAGE VIEWER -->
+    <div id="creationLightbox" class="fixed inset-0 z-[120] hidden bg-black/95 items-center justify-center p-4">
+
+      <button onclick="closeCreationLightbox()" aria-label="Close image"
+        class="absolute top-5 right-5 text-white text-4xl hover:text-gold">
+        &times;
+      </button>
+
+      <button onclick="changeLightboxImage(-1)" aria-label="Previous image"
+        class="absolute left-3 sm:left-8 text-white text-4xl hover:text-gold">
+        &#8249;
+      </button>
+
+      <img id="creationLightboxImage" src="" alt="Creation photograph"
+        class="max-w-full max-h-[85vh] object-contain rounded">
+
+      <button onclick="changeLightboxImage(1)" aria-label="Next image"
+        class="absolute right-3 sm:right-8 text-white text-4xl hover:text-gold">
+        &#8250;
+      </button>
+
+      <div id="creationLightboxCount" class="absolute bottom-5 text-white/80 text-sm">
+      </div>
+
+    </div>
+
+    <!-- MATERIALS SECTION -->
+    <section id="materials" class="bg-white py-12 md:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="text-center mb-8 md:mb-10">
+          <p class="text-sm uppercase tracking-widest text-gold font-bold mb-3">Quality Materials</p>
+          <h2 class="text-3xl md:text-4xl font-semibold text-maroon">Materials We Work With</h2>
+          <p class="text-charcoal/70 mt-4 max-w-2xl mx-auto">
+            A selection of natural stones and architectural elements used in our temple, mandir and custom craftsmanship
+            projects.
+          </p>
+        </div>
+
+        <!-- Three columns by two rows on large screens; five material categories. -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6 items-start">
+
+          <!-- MARBLES -->
+          <section class="material-group rounded-xl border border-gold/25 bg-sandstone/95 p-4 sm:p-5">
+            <div class="mb-4 border-b border-gold/30 pb-3">
+              <h3 class="text-xl font-semibold text-maroon">Marbles</h3>
+              <p class="text-xs text-charcoal/70 mt-1">Primarily sourced from renowned marble regions of Rajasthan and
+                Gujarat.</p>
+            </div>
+            <div class="material-grid grid grid-cols-1 gap-3">
+              <div class="material-card"><img src="makranapurewhite.png" alt="Makrana Pure White Marble" loading="lazy">
+                <h4>Makrana Pure White</h4>
+                <p>Makrana, Nagaur, Rajasthan</p>
+              </div>
+              <div class="material-card material-extra hidden"><img src="makranaalbetamarble.png"
+                  alt="Makrana Albeta Marble" loading="lazy">
+                <h4>Makrana Albeta Marble</h4>
+                <p>Makrana, Nagaur, Rajasthan</p>
+              </div>
+              <div class="material-card material-extra hidden"><img src="makranadungrimarble.png"
+                  alt="Makrana Dungri Marble" loading="lazy">
+                <h4>Makrana Dungri Marble</h4>
+                <p>Dungri area, Makrana, Rajasthan</p>
+              </div>
+              <div class="material-card material-extra hidden"><img src="makranaadangamarble.png"
+                  alt="Makrana Adanga Marble" loading="lazy">
+                <h4>Makrana Adanga Marble</h4>
+                <p>Makrana region, Rajasthan</p>
+              </div>
+              <div class="material-card material-extra hidden"><img src="makranapinkmarble.png"
+                  alt="Makrana Pink Marble" loading="lazy">
+                <h4>Makrana Pink Marble</h4>
+                <p>Makrana, Nagaur, Rajasthan</p>
+              </div>
+              <div class="material-card material-extra hidden"><img src="ambajiwhitemarble.png"
+                  alt="Ambaji White Marble" loading="lazy">
+                <h4>Ambaji White Marble</h4>
+                <p>Ambaji region, Gujarat</p>
+              </div>
+              <div class="material-card material-extra hidden"><img src="rajnagarwhitemarble.png"
+                  alt="Rajnagar White Marble" loading="lazy">
+                <h4>Rajnagar White Marble</h4>
+                <p>Rajnagar, Rajsamand, Rajasthan</p>
+              </div>
+              <div class="material-card material-extra hidden"><img src="morwadwhitemarble.png"
+                  alt="Morwad White Marble" loading="lazy">
+                <h4>Morwad White Marble</h4>
+                <p>Morwad region, Rajasthan</p>
+              </div>
+              <div class="material-card material-extra hidden"><img src="banswarawhitemarble.png"
+                  alt="Banswara White Marble" loading="lazy">
+                <h4>Banswara White Marble</h4>
+                <p>Banswara, Rajasthan</p>
+              </div>
+            </div>
+            <div class="text-center mt-4"><button type="button" class="material-toggle" aria-expanded="false">View More
+                <span aria-hidden="true">↓</span></button></div>
+          </section>
+
+          <!-- SANDSTONES -->
+          <section class="material-group rounded-xl border border-gold/25 bg-sandstone/50 p-4 sm:p-5">
+            <div class="mb-4 border-b border-gold/30 pb-3">
+              <h3 class="text-xl font-semibold text-maroon">Sandstones</h3>
+              <p class="text-xs text-charcoal/70 mt-1">Natural sandstone varieties known for their colours and textures.
+              </p>
+            </div>
+            <div class="material-grid grid grid-cols-1 gap-3">
+              <div class="material-card"><img src="bansipaharpurpinksandstone.png" alt="Bansi Paharpur Pink Sandstone"
+                  loading="lazy">
+                <h4>Bansi Paharpur Pink Sandstone</h4>
+                <p>Bansi Paharpur, Bharatpur, Rajasthan</p>
+              </div>
+              <div class="material-card material-extra hidden"><img src="dholpur sandstone.png" alt="Dholpur Sandstone"
+                  loading="lazy">
+                <h4>Dholpur Sandstone</h4>
+                <p>Dholpur, Rajasthan</p>
+              </div>
+              <div class="material-card material-extra hidden"><img src="agraredsandstone.png" alt="Agra Red Sandstone"
+                  loading="lazy">
+                <h4>Agra Red Sandstone</h4>
+                <p>Agra region and eastern Rajasthan</p>
+              </div>
+              <div class="material-card material-extra hidden"><img src="jodhpursandstone.png"
+                  alt="Jodhpur Pink Sandstone" loading="lazy">
+                <h4>Jodhpur Pink Sandstone</h4>
+                <p>Jodhpur region, Rajasthan</p>
+              </div>
+              <div class="material-card material-extra hidden"><img src="jaisalmersandstone.png"
+                  alt="Jaisalmer Yellow Sandstone" loading="lazy">
+                <h4>Jaisalmer Yellow Sandstone</h4>
+                <p>Jaisalmer, Rajasthan</p>
+              </div>
+            </div>
+            <div class="text-center mt-4"><button type="button" class="material-toggle" aria-expanded="false">View More
+                <span aria-hidden="true">↓</span></button></div>
+          </section>
+
+          <!-- CEMENT ELEMENTS -->
+          <section class="material-group rounded-xl border border-gold/25 bg-sandstone/50 p-4 sm:p-5">
+            <div class="mb-4 border-b border-gold/30 pb-3">
+              <h3 class="text-xl font-semibold text-maroon">Cement Elements</h3>
+            </div>
+            <div class="material-grid grid grid-cols-1 gap-3">
+              <div class="material-card"><img src="cementjalis.png" alt="Cement Jalis" loading="lazy">
+                <h4>Cement Jalis</h4>
+              </div>
+              <div class="material-card material-extra hidden"><img src="cementpillars.png" alt="Cement Pillars"
+                  loading="lazy">
+                <h4>Cement Pillars</h4>
+              </div>
+              <div class="material-card material-extra hidden"><img src="cementbrackets.png"
+                  alt="Cement Decorative Brackets" loading="lazy">
+                <h4>Cement Decorative Brackets</h4>
+              </div>
+              <div class="material-card material-extra hidden"><img src="cementdomes.png"
+                  alt="Cement Domes and Shikharas" loading="lazy">
+                <h4>Cement Domes and Shikharas</h4>
+              </div>
+            </div>
+            <div class="text-center mt-4"><button type="button" class="material-toggle" aria-expanded="false">View More
+                <span aria-hidden="true">↓</span></button></div>
+          </section>
+
+          <!-- GRC ELEMENTS -->
+          <section class="material-group rounded-xl border border-gold/25 bg-sandstone/50 p-4 sm:p-5">
+            <div class="mb-4 border-b border-gold/30 pb-3">
+              <h3 class="text-xl font-semibold text-maroon">GRC Elements</h3>
+            </div>
+            <div class="material-grid grid grid-cols-1 gap-3">
+              <div class="material-card"><img src="GRCJalis.png" alt="GRC Jali Panels" loading="lazy">
+                <h4>GRC Jali Panels</h4>
+              </div>
+              <div class="material-card material-extra hidden"><img src="GRCPillars.png" alt="GRC Pillars and Capitals"
+                  loading="lazy">
+                <h4>GRC Pillars and Capitals</h4>
+              </div>
+              <div class="material-card material-extra hidden"><img src="GRCCorners.png"
+                  alt="GRC Cornices and Mouldings" loading="lazy">
+                <h4>GRC Cornices and Mouldings</h4>
+              </div>
+              <div class="material-card material-extra hidden"><img src="GRCDomes.png" alt="GRC Domes and Shikharas"
+                  loading="lazy">
+                <h4>GRC Domes and Shikharas</h4>
+              </div>
+              <div class="material-card material-extra hidden"><img src="GRCArchiPanels.png"
+                  alt="GRC Architectural Facade Panels" loading="lazy">
+                <h4>GRC Architectural Facade Panels</h4>
+              </div>
+            </div>
+            <div class="text-center mt-4"><button type="button" class="material-toggle" aria-expanded="false">View More
+                <span aria-hidden="true">↓</span></button></div>
+          </section>
+
+          <!-- FRP ELEMENTS -->
+          <section class="material-group rounded-xl border border-gold/25 bg-sandstone/50 p-4 sm:p-5">
+            <div class="mb-4 border-b border-gold/30 pb-3">
+              <h3 class="text-xl font-semibold text-maroon">FRP Elements</h3>
+            </div>
+            <div class="material-grid grid grid-cols-1 gap-3">
+              <div class="material-card"><img src="FRPMurti.png" alt="FRP Murtis and Sculptures" loading="lazy">
+                <h4>FRP Murtis and Sculptures</h4>
+              </div>
+              <div class="material-card material-extra hidden"><img src="FRPDomes.png" alt="FRP Domes and Shikharas"
+                  loading="lazy">
+                <h4>FRP Domes and Shikharas</h4>
+              </div>
+              <div class="material-card material-extra hidden"><img src="FRPPillars.png" alt="FRP Decorative Pillars"
+                  loading="lazy">
+                <h4>FRP Decorative Pillars</h4>
+              </div>
+            </div>
+            <div class="text-center mt-4"><button type="button" class="material-toggle" aria-expanded="false">View More
+                <span aria-hidden="true">↓</span></button></div>
+          </section>
+
         </div>
       </div>
     </section>
 
-    <!-- WHAT WE DO: includes services beyond the products/creations -->
-    <section id="what-we-do" class="py-14 sm:py-20 bg-white border-y border-gold/20">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-3xl mx-auto text-center mb-10 sm:mb-12">
-          <span class="text-xs font-bold uppercase tracking-widest text-gold">Planning • Making • On-site Support</span>
-          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-maroon mt-2">What We Do</h2>
-          <p class="text-charcoal/75 mt-3">We support projects from the initial idea and drawings to making, execution and on-site guidance.</p>
+    <!-- MATERIAL COLLECTION MODAL: opens like the Our Creations portfolio view -->
+    <div id="materialModal" class="fixed top-20 inset-x-0 bottom-0 z-[40] hidden bg-sandstone overflow-y-auto">
+      <div class="min-h-full">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+          <div class="text-center max-w-3xl mx-auto mb-10">
+            <span class="text-xs font-bold uppercase tracking-widest text-gold">Materials We Work With</span>
+            <h2 id="materialModalTitle" class="font-serif text-3xl sm:text-4xl font-bold text-maroon mt-3"></h2>
+            <p id="materialModalDescription" class="text-charcoal/75 mt-3 leading-relaxed"></p>
+          </div>
+          <div id="materialModalContent" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6"></div>
+          <div class="text-center mt-14">
+            <button type="button" onclick="closeMaterialModal()"
+              class="inline-flex items-center gap-2 border border-maroon text-maroon hover:bg-maroon hover:text-white px-6 py-3 rounded-lg font-semibold transition">&larr;
+              Back to Materials</button>
+          </div>
         </div>
-
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          <article class="soft-card rounded-xl bg-sandstone p-6 border border-gold/20">
-            <span class="text-gold text-2xl">01</span><h3 class="font-bold text-lg text-maroon mt-2">Temple Construction</h3>
-            <p class="text-sm text-charcoal/75 mt-2 leading-relaxed">Construction and architectural work for temples, including shikharas, domes, pillars, torans and elevations.</p>
-          </article>
-          <article class="soft-card rounded-xl bg-sandstone p-6 border border-gold/20">
-            <span class="text-gold text-2xl">02</span><h3 class="font-bold text-lg text-maroon mt-2">Temple Planning &amp; Drawings</h3>
-            <p class="text-sm text-charcoal/75 mt-2 leading-relaxed">Planning support with AutoCAD 2D layouts and 3D views to help visualise the temple design before execution.</p>
-          </article>
-          <article class="soft-card rounded-xl bg-sandstone p-6 border border-gold/20">
-            <span class="text-gold text-2xl">03</span><h3 class="font-bold text-lg text-maroon mt-2">Project Supervision</h3>
-            <p class="text-sm text-charcoal/75 mt-2 leading-relaxed">On-site supervision and guidance during project execution to help work progress according to the planned design.</p>
-          </article>
-          <article class="soft-card rounded-xl bg-sandstone p-6 border border-gold/20">
-            <span class="text-gold text-2xl">04</span><h3 class="font-bold text-lg text-maroon mt-2">Custom Home Temples</h3>
-            <p class="text-sm text-charcoal/75 mt-2 leading-relaxed">Made-to-order home temples and pooja spaces planned according to your available dimensions, design choices and requirements.</p>
-          </article>
-          <article class="soft-card rounded-xl bg-sandstone p-6 border border-gold/20">
-            <span class="text-gold text-2xl">05</span><h3 class="font-bold text-lg text-maroon mt-2">Precast GRC &amp; FRP Products</h3>
-            <p class="text-sm text-charcoal/75 mt-2 leading-relaxed">Decorative and architectural articles made using GRC and fibre, including design elements for temple and building projects.</p>
-          </article>
-          <article class="soft-card rounded-xl bg-sandstone p-6 border border-gold/20">
-            <span class="text-gold text-2xl">06</span><h3 class="font-bold text-lg text-maroon mt-2">Custom Stone Engraving</h3>
-            <p class="text-sm text-charcoal/75 mt-2 leading-relaxed">Engraved nameplates, taktis, plaques and other customised work in granite, marble and sandstone.</p>
-          </article>
-        </div>
-        <div class="text-center mt-8">
-          <a href="#contact" class="inline-flex bg-maroon hover:bg-maroonDark text-white font-semibold px-6 py-3 rounded-lg transition">Discuss Your Requirement</a>
-        </div>
-      </div>
-    </section>
-
-    
-<!-- MATERIALS -->
-
-<!-- MATERIALS SECTION -->
-<section id="materials" class="bg-white py-16 md:py-20">
-  <div class="max-w-7xl mx-auto px-6">
-
-    <!-- Section Heading -->
-    <div class="text-center mb-12">
-      <p class="text-sm uppercase tracking-widest text-gold mb-3">
-        Quality Materials
-      </p>
-      <h2 class="text-3xl md:text-4xl font-semibold text-maroon">
-        Materials We Work With
-      </h2>
-      <p class="text-charcoal/70 mt-4 max-w-2xl mx-auto">
-        A selection of natural stones and architectural elements
-        used in our temple, mandir and custom craftsmanship projects.
-      </p>
-    </div>
-
-    <!-- Reusable gallery card style -->
-    <!-- MARBLES -->
-    <div class="mb-14">
-      <div class="mb-6 border-b border-gold/30 pb-3">
-        <h3 class="text-2xl font-semibold text-maroon">Marbles</h3>
-        <p class="text-sm text-charcoal/70 mt-1">
-          Origin: Primarily sourced from renowned marble regions of Rajasthan and Gujarat.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
-
-        <div class="material-card">
-          <img src="makranapurewhite.png" alt="Makrana Pure White Marble" loading="lazy">
-          <h4>Makrana Pure White</h4>
-          <p>Makrana, Nagaur, Rajasthan</p>
-        </div>
-
-        <div class="material-card">
-          <img src="makranaalbetamarble.png" alt="Makrana Albeta Marble" loading="lazy">
-          <h4>Makrana Albeta Marble</h4>
-          <p>Makrana, Nagaur, Rajasthan</p>
-        </div>
-
-        <div class="material-card">
-          <img src="makranadungrimarble.png" alt="Makrana Dungri Marble" loading="lazy">
-          <h4>Makrana Dungri Marble</h4>
-          <p>Dungri area, Makrana, Rajasthan</p>
-        </div>
-
-        <div class="material-card">
-          <img src="makranaadangamarble.png" alt="Makrana Adanga Marble" loading="lazy">
-          <h4>Makrana Adanga Marble</h4>
-          <p>Makrana region, Rajasthan</p>
-        </div>
-
-        <div class="material-card">
-          <img src="makranapinkmarble.png" alt="Makrana Pink Marble" loading="lazy">
-          <h4>Makrana Pink Marble</h4>
-          <p>Makrana, Nagaur, Rajasthan</p>
-        </div>
-
-        <div class="material-card">
-          <img src="ambajiwhitemarble.png" alt="Ambaji White Marble" loading="lazy">
-          <h4>Ambaji White Marble</h4>
-          <p>Ambaji region, Gujarat</p>
-        </div>
-
-        <div class="material-card">
-          <img src="rajnagarwhitemarble.png" alt="Rajnagar White Marble" loading="lazy">
-          <h4>Rajnagar White Marble</h4>
-          <p>Rajnagar, Rajsamand, Rajasthan</p>
-        </div>
-
-        <div class="material-card">
-          <img src="morwadwhitemarble.png" alt="Morwad White Marble" loading="lazy">
-          <h4>Morwad White Marble</h4>
-          <p>Morwad region, Rajasthan</p>
-        </div>
-
-        <div class="material-card">
-          <img src="banswarawhitemarble.png" alt="Banswara White Marble" loading="lazy">
-          <h4>Banswara White Marble</h4>
-          <p>Banswara, Rajasthan</p>
-        </div>
-
       </div>
     </div>
 
-    <!-- SANDSTONES -->
-    <div class="mb-14">
-      <div class="mb-6 border-b border-gold/30 pb-3">
-        <h3 class="text-2xl font-semibold text-maroon">Sandstones</h3>
-        <p class="text-sm text-charcoal/70 mt-1">
-          Natural sandstone varieties known for their colours and textures.
-        </p>
-      </div>
+    <!-- MATERIAL CARD STYLING -->
+    <style>
+      .material-card {
+        overflow: hidden;
+        background: #fff;
+        border: 1px solid rgba(128, 76, 40, 0.15);
+        border-radius: 10px;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+      }
 
-      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+      .material-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 22px rgba(0, 0, 0, .09);
+      }
 
-        <div class="material-card">
-          <img src="bansipaharpurpinksandstone.png" alt="Bansi Paharpur Pink Sandstone" loading="lazy">
-          <h4>Bansi Paharpur Pink Sandstone</h4>
-          <p>Bansi Paharpur, Bharatpur, Rajasthan</p>
-        </div>
+      .material-card img {
+        width: 100%;
+        height: 150px;
+        object-fit: cover;
+        display: block;
+        cursor: zoom-in;
+      }
 
-        <div class="material-card">
-          <img src="dholpur sandstone.png" alt="Dholpur Sandstone" loading="lazy">
-          <h4>Dholpur Sandstone</h4>
-          <p>Dholpur, Rajasthan</p>
-        </div>
+      .material-card h4 {
+        color: #6b2635;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 14px;
+        font-weight: 400;
+        padding: 10px 11px 3px;
+      }
 
-        <div class="material-card">
-          <img src="agraredsandstone.png" alt="Agra Red Sandstone" loading="lazy">
-          <h4>Agra Red Sandstone</h4>
-          <p>Agra region and eastern Rajasthan</p>
-        </div>
+      .material-card p {
+        color: #777;
+        font-size: 11px;
+        padding: 0 11px 10px;
+      }
 
-        <div class="material-card">
-          <img src="jodhpursandstone.png" alt="Jodhpur Pink Sandstone" loading="lazy">
-          <h4>Jodhpur Pink Sandstone</h4>
-          <p>Jodhpur region, Rajasthan</p>
-        </div>
+      .material-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        font-weight: 700;
+        color: #6B2418;
+        border: 1px solid rgba(198, 146, 58, .6);
+        border-radius: 9999px;
+        padding: 8px 18px;
+        transition: background .2s ease, color .2s ease;
+      }
 
-        <div class="material-card">
-          <img src="jaisalmersandstone.png" alt="Jaisalmer Yellow Sandstone" loading="lazy">
-          <h4>Jaisalmer Yellow Sandstone</h4>
-          <p>Jaisalmer, Rajasthan</p>
-        </div>
+      .material-toggle:hover {
+        background: #6B2418;
+        color: #fff;
+      }
 
-      </div>
-    </div>
+      @media (min-width: 1024px) {
+        .material-card img {
+          height: 165px;
+        }
+      }
+    </style>
 
-    <!-- CEMENT ELEMENTS -->
-    <div class="mb-14">
-      <div class="mb-6 border-b border-gold/30 pb-3">
-        <h3 class="text-2xl font-semibold text-maroon">Cement Elements</h3>
-      </div>
+    <script>
+      const materialModal = document.getElementById('materialModal');
+      const materialModalTitle = document.getElementById('materialModalTitle');
+      const materialModalDescription = document.getElementById('materialModalDescription');
+      const materialModalContent = document.getElementById('materialModalContent');
 
-      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+      document.querySelectorAll('.material-toggle').forEach((button) => {
+        button.addEventListener('click', () => {
+          const group = button.closest('.material-group');
+          if (!group) return;
 
-        <div class="material-card">
-          <img src="cementjalis.png" alt="Cement Jalis" loading="lazy">
-          <h4>Cement Jalis</h4>
-        </div>
+          const title = group.querySelector('h3')?.textContent.trim() || 'Materials';
+          const description = group.querySelector('.mb-4 p')?.textContent.trim() ||
+            'Explore the materials and elements we use in our projects.';
 
-        <div class="material-card">
-          <img src="cementpillars.png" alt="Cement Pillars" loading="lazy">
-          <h4>Cement Pillars</h4>
-        </div>
+          materialModalTitle.textContent = title;
+          materialModalDescription.textContent = description;
+          materialModalContent.innerHTML = '';
 
-        <div class="material-card">
-          <img src="cementbrackets.png" alt="Cement Decorative Brackets" loading="lazy">
-          <h4>Cement Decorative Brackets</h4>
-        </div>
+          // Copy every item from this category into the separate portfolio-style view.
+          group.querySelectorAll('.material-card').forEach((card) => {
+            const fullCard = card.cloneNode(true);
+            fullCard.classList.remove('material-extra', 'hidden');
+            materialModalContent.appendChild(fullCard);
+          });
 
-        <div class="material-card">
-          <img src="cementdomes.png" alt="Cement Domes and Shikharas" loading="lazy">
-          <h4>Cement Domes and Shikharas</h4>
-        </div>
+          materialModal.classList.remove('hidden');
+          document.body.style.overflow = 'hidden';
+        });
+      });
 
-      </div>
-    </div>
+      function closeMaterialModal() {
+        materialModal.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
 
-    <!-- GRC ELEMENTS -->
-    <div class="mb-14">
-      <div class="mb-6 border-b border-gold/30 pb-3">
-        <h3 class="text-2xl font-semibold text-maroon">GRC Elements</h3>
-      </div>
+      // Keep image preview working for both the original cards and modal copies.
+      materialModalContent.addEventListener('click', (event) => {
+        const img = event.target.closest('.material-card img');
+        if (!img) return;
+        const lightbox = document.getElementById('imageLightbox');
+        document.getElementById('lightboxImage').src = img.src;
+        document.getElementById('lightboxImage').alt = img.alt;
+        document.getElementById('lightboxTitle').textContent = img.alt;
+        lightbox.style.display = 'flex';
+      });
 
-      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
-
-        <div class="material-card">
-          <img src="images/materials/grc/grc-jali.jpg" alt="GRC Jali Panels" loading="lazy">
-          <h4>GRC Jali Panels</h4>
-        </div>
-
-        <div class="material-card">
-          <img src="images/materials/grc/grc-pillars.jpg" alt="GRC Pillars and Capitals" loading="lazy">
-          <h4>GRC Pillars and Capitals</h4>
-        </div>
-
-        <div class="material-card">
-          <img src="images/materials/grc/grc-cornices.jpg" alt="GRC Cornices and Mouldings" loading="lazy">
-          <h4>GRC Cornices and Mouldings</h4>
-        </div>
-
-        <div class="material-card">
-          <img src="images/materials/grc/grc-domes.jpg" alt="GRC Domes and Shikharas" loading="lazy">
-          <h4>GRC Domes and Shikharas</h4>
-        </div>
-
-        <div class="material-card">
-          <img src="images/materials/grc/grc-facade.jpg" alt="GRC Architectural Facade Panels" loading="lazy">
-          <h4>GRC Architectural Facade Panels</h4>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- FRP ELEMENTS -->
-    <div>
-      <div class="mb-6 border-b border-gold/30 pb-3">
-        <h3 class="text-2xl font-semibold text-maroon">FRP Elements</h3>
-      </div>
-
-      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
-
-        <div class="material-card">
-          <img src="images/materials/frp/frp-murtis.jpg" alt="FRP Murtis and Sculptures" loading="lazy">
-          <h4>FRP Murtis and Sculptures</h4>
-        </div>
-
-        <div class="material-card">
-          <img src="images/materials/frp/frp-domes.jpg" alt="FRP Domes and Shikharas" loading="lazy">
-          <h4>FRP Domes and Shikharas</h4>
-        </div>
-
-        <div class="material-card">
-          <img src="images/materials/frp/frp-pillars.jpg" alt="FRP Decorative Pillars" loading="lazy">
-          <h4>FRP Decorative Pillars</h4>
-        </div>
-
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- MATERIAL CARD STYLING -->
-<style>
-  .material-card {
-    overflow: hidden;
-    background: #fff;
-    border: 1px solid rgba(128, 76, 40, 0.15);
-    border-radius: 10px;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-  }
-
-  .material-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.09);
-  }
-
-  .material-card img {
-    width: 100%;
-    height: 190px;
-    object-fit: cover;
-    display: block;
-  }
-
-  .material-card h4 {
-    color: #6b2635;
-    font-size: 15px;
-    font-weight: 600;
-    padding: 12px 12px 4px;
-  }
-
-  .material-card p {
-    color: #777;
-    font-size: 12px;
-    padding: 0 12px 13px;
-  }
-
-  @media (max-width: 640px) {
-    .material-card img {
-      height: 140px;
-    }
-
-    .material-card h4 {
-      font-size: 13px;
-    }
-  }
-</style>
-
-
-
-<!-- CRAFTSMANSHIP -->
-<section id="craftsmanship" class="my-8 py-10 sm:py-12 bg-sandstone/95">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="grid lg:grid-cols-12 gap-6 lg:gap-10 items-center">
-
-      <div class="lg:col-span-4 max-w-xl">
-        <span class="text-[11px] font-bold uppercase tracking-widest text-gold">Craftsmanship</span>
-        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-maroon mt-1.5 leading-tight">
-          From Your Idea to Finished Work
-        </h2>
-        <p class="text-sm leading-relaxed text-charcoal/75 mt-2">
-          Every project moves through careful planning, creation and support to bring your requirements to life.
-        </p>
-      </div>
-
-      <div class="lg:col-span-8 grid sm:grid-cols-3 gap-3">
-
-        <div class="rounded-xl border border-gold/20 bg-white p-4 shadow-sm">
-          <span class="text-xs font-bold text-gold tracking-wider">01</span>
-          <h3 class="font-semibold text-maroon text-sm mt-2">Vision &amp; Plan</h3>
-          <p class="text-xs leading-relaxed text-charcoal/70 mt-1.5">
-            Understanding your requirements and turning your ideas into a clear project plan.
-          </p>
-        </div>
-
-        <div class="rounded-xl border border-gold/20 bg-white p-4 shadow-sm">
-          <span class="text-xs font-bold text-gold tracking-wider">02</span>
-          <h3 class="font-semibold text-maroon text-sm mt-2">Architectural Designing &amp; 3D Lookout</h3>
-          <p class="text-xs leading-relaxed text-charcoal/70 mt-1.5">
-            Preparing detailed 2D drawings and 3D views to visualise the final design.
-          </p>
-        </div>
-
-        <div class="rounded-xl border border-gold/20 bg-white p-4 shadow-sm">
-          <span class="text-xs font-bold text-gold tracking-wider">03</span>
-          <h3 class="font-semibold text-maroon text-sm mt-2">Selection of Material</h3>
-          <p class="text-xs leading-relaxed text-charcoal/70 mt-1.5">
-            Choosing suitable, quality materials according to the design, purpose and budget.
-          </p>
-        </div>
-
-        <div class="rounded-xl border border-gold/20 bg-white p-4 shadow-sm">
-          <span class="text-xs font-bold text-gold tracking-wider">04</span>
-          <h3 class="font-semibold text-maroon text-sm mt-2">Execution Accordingly</h3>
-          <p class="text-xs leading-relaxed text-charcoal/70 mt-1.5">
-            Bringing the approved design to life through skilled craftsmanship and proper supervision.
-          </p>
-        </div>
-
-        <div class="rounded-xl border border-gold/20 bg-white p-4 shadow-sm">
-          <span class="text-xs font-bold text-gold tracking-wider">05</span>
-          <h3 class="font-semibold text-maroon text-sm mt-2">Deliver &amp; Support</h3>
-          <p class="text-xs leading-relaxed text-charcoal/70 mt-1.5">
-            Ensuring timely delivery, installation and assistance even after project completion.
-          </p>
-        </div>
-
-      </div>
-    </div>
-  </div>
-</section>
-
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !materialModal.classList.contains('hidden')) {
+          closeMaterialModal();
+        }
+      });
+    </script>
 
     <!-- CONTACT + LEAD FORM -->
     <footer id="contact" class="bg-charcoal text-white pt-14 sm:pt-16 pb-8">
@@ -619,15 +1322,31 @@ document.addEventListener("DOMContentLoaded", function () {
           <div class="lg:col-span-5 space-y-5">
             <span class="text-xs font-bold uppercase tracking-widest text-goldLight">Visit or Connect With Us</span>
             <h2 class="font-serif text-3xl font-bold text-white">Let's Discuss Your Project</h2>
-            <p class="text-white/75 text-sm sm:text-base">Whether you are planning a temple, looking for a home mandir or need a customised product, share your requirement with us.</p>
+            <p class="text-white/75 text-sm sm:text-base">Whether you are planning a temple, looking for a home mandir
+              or need a customised product, share your requirement with us.</p>
             <div class="space-y-4 pt-1 text-sm">
-              <div><p class="font-semibold text-goldLight">Workshop Address</p><p class="text-white/80 mt-1">Near Antaliya Char Rasta, Opp. GEB, Antaliya–Chikhli Road, Bilimora, Dist. Navsari, Gujarat – 396325</p></div>
-              <div><p class="font-semibold text-goldLight">Working Hours</p><p class="text-white/80 mt-1">Monday - Saturday :- 9:00 AM – 7:00 PM</p></div>
-              <div><p class="font-semibold text-goldLight">Call / WhatsApp</p><a href="tel:+917698961196" class="text-white/90 hover:text-goldLight mt-1 inline-block">+91 76989 61196</a></div>
+              <div>
+                <p class="font-semibold text-goldLight">Workshop Address</p>
+                <p class="text-white/80 mt-1">Near Antaliya Char Rasta, Opp. GEB, Antaliya–Chikhli Road, Bilimora, Dist.
+                  Navsari, Gujarat – 396325</p>
+              </div>
+              <div>
+                <p class="font-semibold text-goldLight">Working Hours</p>
+                <p class="text-white/80 mt-1">Monday - Saturday :- 9:00 AM – 7:00 PM</p>
+              </div>
+              <div>
+                <p class="font-semibold text-goldLight">Call / WhatsApp</p><a href="tel:+917698961196"
+                  class="text-white/90 hover:text-goldLight mt-1 inline-block">+91 76989 61196</a>
+              </div>
             </div>
             <div class="flex flex-wrap gap-3 pt-1">
-              <a href="tel:+917698961196" class="inline-flex border border-white/30 hover:bg-white/10 text-white font-semibold px-5 py-3 rounded-lg transition">Call Us</a>
-              <a href="https://wa.me/917698961196?text=Hello%20Meet%20Sompura%20Art%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" class="inline-flex bg-[#1E8E4E] hover:bg-[#17733E] text-white font-semibold px-5 py-3 rounded-lg transition">WhatsApp Us</a>
+              <a href="tel:+917698961196"
+                class="inline-flex border border-white/30 hover:bg-white/10 text-white font-semibold px-5 py-3 rounded-lg transition">Call
+                Us</a>
+              <a href="https://wa.me/917698961196?text=Hello%20Meet%20Sompura%20Art%2C%20I%20would%20like%20to%20discuss%20a%20project."
+                target="_blank" rel="noopener noreferrer"
+                class="inline-flex bg-[#1E8E4E] hover:bg-[#17733E] text-white font-semibold px-5 py-3 rounded-lg transition">WhatsApp
+                Us</a>
             </div>
           </div>
 
@@ -636,23 +1355,54 @@ document.addEventListener("DOMContentLoaded", function () {
               <h3 class="font-serif text-xl font-bold text-maroon">Send an Inquiry</h3>
               <p class="text-xs text-charcoal/60 mt-1 mb-4">Fill in a few details and continue on WhatsApp.</p>
               <form id="inquiryForm" class="space-y-3">
-                <div><label for="customerName" class="block text-xs font-semibold mb-1">Your Name *</label><input id="customerName" name="name" required maxlength="80" class="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-sm" placeholder="Enter your name"></div>
-                <div><label for="customerPhone" class="block text-xs font-semibold mb-1">Phone Number *</label><input id="customerPhone" name="phone" type="tel" required maxlength="20" class="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-sm" placeholder="Enter your phone number"></div>
-                <div><label for="requirement" class="block text-xs font-semibold mb-1">What are you looking for? *</label><select id="requirement" name="requirement" required class="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-sm bg-white"><option value="">Select a requirement</option><option>Temple construction</option><option>Temple planning / AutoCAD 2D / 3D views</option><option>Project supervision</option><option>Custom home mandir</option><option>GRC / fibre articles</option><option>Murti / stone articles</option><option>Stone / glass takti or nameplate</option><option>Other requirement</option></select></div>
-                <div><label for="projectLocation" class="block text-xs font-semibold mb-1">Project Location</label><input id="projectLocation" name="location" maxlength="100" class="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-sm" placeholder="City / State"></div>
-                <div><label for="projectDetails" class="block text-xs font-semibold mb-1">Tell us briefly about your requirement</label><textarea id="projectDetails" name="details" rows="3" maxlength="1000" class="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-sm resize-y" placeholder="Dimensions, design, budget or any other details"></textarea></div>
-                <button type="submit" class="w-full bg-maroon hover:bg-maroonDark text-white font-semibold px-5 py-3 rounded-lg transition">Continue to WhatsApp</button>
-                <p class="text-[11px] text-charcoal/55">Your details will be placed in a WhatsApp message for you to review and send.</p>
+                <div><label for="customerName" class="block text-xs font-semibold mb-1">Your Name *</label><input
+                    id="customerName" name="name" required maxlength="80"
+                    class="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-sm" placeholder="Enter your name">
+                </div>
+                <div><label for="customerPhone" class="block text-xs font-semibold mb-1">Phone Number *</label><input
+                    id="customerPhone" name="phone" type="tel" required maxlength="20"
+                    class="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-sm"
+                    placeholder="Enter your phone number"></div>
+                <div><label for="requirement" class="block text-xs font-semibold mb-1">What are you looking for?
+                    *</label><select id="requirement" name="requirement" required
+                    class="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-sm bg-white">
+                    <option value="">Select a requirement</option>
+                    <option>Temple construction</option>
+                    <option>Temple planning / AutoCAD 2D / 3D views</option>
+                    <option>Project supervision</option>
+                    <option>Custom home mandir</option>
+                    <option>GRC / fibre articles</option>
+                    <option>Murti / stone articles</option>
+                    <option>Stone / glass takti or nameplate</option>
+                    <option>Other requirement</option>
+                  </select></div>
+                <div><label for="projectLocation" class="block text-xs font-semibold mb-1">Project
+                    Location</label><input id="projectLocation" name="location" maxlength="100"
+                    class="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-sm" placeholder="City / State">
+                </div>
+                <div><label for="projectDetails" class="block text-xs font-semibold mb-1">Tell us briefly about your
+                    requirement</label><textarea id="projectDetails" name="details" rows="3" maxlength="1000"
+                    class="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-sm resize-y"
+                    placeholder="Dimensions, design, budget or any other details"></textarea></div>
+                <button type="submit"
+                  class="w-full bg-maroon hover:bg-maroonDark text-white font-semibold px-5 py-3 rounded-lg transition">Continue
+                  to WhatsApp</button>
+                <p class="text-[11px] text-charcoal/55">Your details will be placed in a WhatsApp message for you to
+                  review and send.</p>
               </form>
             </div>
 
             <div class="rounded-2xl overflow-hidden border border-white/15 min-h-[300px] sm:min-h-[420px] bg-white/5">
-              <iframe title="Meet Sompura Art workshop location in Antaliya, Bilimora" src="https://www.google.com/maps?q=Meet%20Sompura%20Art%2C%20Antaliya%2C%20Bilimora%2C%20Gujarat&output=embed" class="w-full h-full min-h-[300px] sm:min-h-[420px] border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+              <iframe title="Meet Sompura Art workshop location in Antaliya, Bilimora"
+                src="https://www.google.com/maps?q=Meet%20Sompura%20Art%2C%20Antaliya%2C%20Bilimora%2C%20Gujarat&output=embed"
+                class="w-full h-full min-h-[300px] sm:min-h-[420px] border-0" loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
             </div>
           </div>
         </div>
 
-        <div class="pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-white/55 gap-2 text-center sm:text-left">
+        <div
+          class="pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-white/55 gap-2 text-center sm:text-left">
           <p>&copy; <span id="year"></span> Meet Sompura Art, Bilimora • All Rights Reserved.</p>
         </div>
       </div>
@@ -660,12 +1410,368 @@ document.addEventListener("DOMContentLoaded", function () {
   </main>
 
   <!-- Floating WhatsApp shortcut -->
-  <a href="https://wa.me/917698961196?text=Hello%20Meet%20Sompura%20Art%2C%20I%20have%20an%20inquiry." target="_blank" rel="noopener noreferrer" aria-label="Chat with Meet Sompura Art on WhatsApp" class="fixed bottom-5 right-5 z-40 flex items-center gap-2 bg-[#1E8E4E] hover:bg-[#17733E] text-white font-semibold px-4 py-3 rounded-full shadow-lg transition hover:scale-105">
-    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.188-1.359a9.927 9.927 0 0 0 4.843 1.258h.004c5.515 0 9.969-4.454 9.969-9.969 0-2.663-1.037-5.166-2.92-7.049A9.903 9.903 0 0 0 12.031 2zm5.822 14.269c-.246.693-1.428 1.326-1.976 1.409-.506.076-1.147.108-1.851-.116-.427-.136-.976-.318-1.678-.621-2.952-1.274-4.88-4.246-5.028-4.443-.147-.197-1.2-1.597-1.2-3.046 0-1.449.759-2.161 1.028-2.456.27-.295.589-.369.785-.369.196 0 .393.002.565.01.181.009.424-.069.663.506.246.591.835 2.039.908 2.187.074.147.123.319.025.516-.098.197-.147.319-.295.491-.147.172-.31.384-.442.516-.147.147-.301.307-.129.602.172.295.764 1.261 1.641 2.043 1.128 1.006 2.079 1.318 2.374 1.466.295.147.467.123.639-.074.172-.197.737-.86.934-1.155.196-.295.393-.246.663-.147.27.098 1.719.811 2.014.958.295.148.491.221.565.344.073.123-.173 1.406-.173 1.406z"/></svg>
+  <a href="https://wa.me/917698961196?text=Hello%20Meet%20Sompura%20Art%2C%20I%20have%20an%20inquiry." target="_blank"
+    rel="noopener noreferrer" aria-label="Chat with Meet Sompura Art on WhatsApp"
+    class="fixed bottom-5 right-5 z-40 flex items-center gap-2 bg-[#1E8E4E] hover:bg-[#17733E] text-white font-semibold px-4 py-3 rounded-full shadow-lg transition hover:scale-105">
+    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.188-1.359a9.927 9.927 0 0 0 4.843 1.258h.004c5.515 0 9.969-4.454 9.969-9.969 0-2.663-1.037-5.166-2.92-7.049A9.903 9.903 0 0 0 12.031 2zm5.822 14.269c-.246.693-1.428 1.326-1.976 1.409-.506.076-1.147.108-1.851-.116-.427-.136-.976-.318-1.678-.621-2.952-1.274-4.88-4.246-5.028-4.443-.147-.197-1.2-1.597-1.2-3.046 0-1.449.759-2.161 1.028-2.456.27-.295.589-.369.785-.369.196 0 .393.002.565.01.181.009.424-.069.663.506.246.591.835 2.039.908 2.187.074.147.123.319.025.516-.098.197-.147.319-.295.491-.147.172-.31.384-.442.516-.147.147-.301.307-.129.602.172.295.764 1.261 1.641 2.043 1.128 1.006 2.079 1.318 2.374 1.466.295.147.467.123.639-.074.172-.197.737-.86.934-1.155.196-.295.393-.246.663-.147.27.098 1.719.811 2.014.958.295.148.491.221.565.344.073.123-.173 1.406-.173 1.406z" />
+    </svg>
     <span class="hidden sm:inline text-sm">WhatsApp Us</span>
   </a>
 
   <script>
+
+    // ===============================================
+    // OUR CREATIONS: CAROUSELS + COLLECTION GALLERIES
+    // Replace the sample image paths and project details
+    // below with your actual photographs and completed work.
+    // ===============================================
+
+    const creationData = [
+      {
+        id: "temples",
+        title: "Temples & Shikharas",
+        description: "Temple structures, shikharas, domes, pillars, torans and architectural elevations in stone, GRC and FRP.",
+        images: [
+          "GRCJalis.png",
+          "images/temples/cover-2.jpg",
+          "images/temples/cover-3.jpg"
+        ]
+      },
+      {
+        id: "home-temples",
+        title: "Home Temples",
+        description: "Custom marble and stone ghar mandirs and pooja spaces, designed to suit your home, available space and preferences.",
+        images: [
+          "images/home-temples/cover-1.jpg",
+          "images/home-temples/cover-2.jpg",
+          "images/home-temples/cover-3.jpg"
+        ],
+        gallery: [
+          "images/home-temples/home-01.jpg",
+          "images/home-temples/home-02.jpg",
+          "images/home-temples/home-03.jpg",
+          "images/home-temples/home-04.jpg",
+          "images/home-temples/home-05.jpg",
+          "images/home-temples/home-06.jpg"
+        ]
+      },
+      {
+        id: "murtis",
+        title: "Murti & Stone Articles",
+        description: "Hindu and Jain murtis, Tulsi kyaras, deepstambhs, jalis, fountains and other decorative stone articles.",
+        images: [
+          "images/murtis/cover-1.jpg",
+          "images/murtis/cover-2.jpg",
+          "images/murtis/cover-3.jpg"
+        ],
+        gallery: [
+          "images/murtis/murti-01.jpg",
+          "images/murtis/murti-02.jpg",
+          "images/murtis/murti-03.jpg",
+          "images/murtis/murti-04.jpg",
+          "images/murtis/murti-05.jpg",
+          "images/murtis/murti-06.jpg"
+        ]
+      },
+      {
+        id: "engraving",
+        title: "Stone Engraving & Nameplates",
+        description: "Custom stone and glass nameplates, office plaques, inauguration stones and temple donor boards.",
+        images: [
+          "images/engraving/cover-1.jpg",
+          "images/engraving/cover-2.jpg",
+          "images/engraving/cover-3.jpg"
+        ],
+        gallery: [
+          "images/engraving/engraving-01.jpg",
+          "images/engraving/engraving-02.jpg",
+          "images/engraving/engraving-03.jpg",
+          "images/engraving/engraving-04.jpg",
+          "images/engraving/engraving-05.jpg",
+          "images/engraving/engraving-06.jpg"
+        ]
+      }
+    ];
+
+    // Add one entry for each temple project you have completed.
+    const templeProjects = [
+      {
+        name: "Temple Project 01",
+        location: "Add temple location",
+        description: "Add a short description of the temple and the work completed by Meet Sompura Art.",
+        images: [
+          "GRCJalis.png",
+          "images/temples/project-01-2.jpg",
+          "images/temples/project-01-3.jpg"
+        ]
+      },
+      {
+        name: "Temple Project 02",
+        location: "Add temple location",
+        description: "Describe the temple architecture, stone craftsmanship, shikhara or other elements completed.",
+        images: [
+          "images/temples/project-02-1.jpg",
+          "images/temples/project-02-2.jpg"
+        ]
+      },
+      {
+        name: "Temple Project 03",
+        location: "Add temple location",
+        description: "Add a brief introduction to this completed temple project.",
+        images: [
+          "images/temples/project-03-1.jpg",
+          "images/temples/project-03-2.jpg"
+        ]
+      }
+    ];
+
+    const creationCards = document.getElementById("creationCards");
+    const creationModal = document.getElementById("creationModal");
+    const creationModalTitle = document.getElementById("creationModalTitle");
+    const creationModalDescription = document.getElementById("creationModalDescription");
+    const creationModalContent = document.getElementById("creationModalContent");
+    const creationLightbox = document.getElementById("creationLightbox");
+    const creationLightboxImage = document.getElementById("creationLightboxImage");
+    const creationLightboxCount = document.getElementById("creationLightboxCount");
+
+    let lightboxImages = [];
+    let lightboxIndex = 0;
+
+    // Build category cards and their independent carousels.
+    creationData.forEach((item) => {
+      const card = document.createElement("article");
+      card.className = "soft-card bg-white rounded-2xl overflow-hidden border border-gold/25 shadow-sm flex flex-col";
+
+      card.innerHTML = `
+        <div class="relative h-56 sm:h-64 overflow-hidden bg-sandstone">
+          <img src="${item.images[0]}" alt="${item.title}" class="creation-slide-image w-full h-full object-cover" loading="lazy">
+
+          <button type="button" class="creation-prev absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 text-maroon hover:bg-maroon hover:text-white shadow transition text-xl" aria-label="Previous photo">&#8249;</button>
+          <button type="button" class="creation-next absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 text-maroon hover:bg-maroon hover:text-white shadow transition text-xl" aria-label="Next photo">&#8250;</button>
+
+          <div class="creation-dots absolute bottom-4 left-0 right-0 flex justify-center items-center gap-2"></div>
+        </div>
+
+        <div class="p-5 sm:p-6 flex-1 flex flex-col">
+          <h3 class="font-serif text-xl font-bold text-maroon">${item.title}</h3>
+          <p class="text-sm text-charcoal/75 mt-2 leading-relaxed flex-1">${item.description}</p>
+          <button type="button" class="creation-explore text-left mt-5 text-sm font-bold text-maroon hover:text-gold transition">
+            View Collection &rarr;
+          </button>
+        </div>
+      `;
+
+      creationCards.appendChild(card);
+
+      let currentSlide = 0;
+      const slideImage = card.querySelector(".creation-slide-image");
+      const dotsContainer = card.querySelector(".creation-dots");
+
+      function updateCarousel() {
+        slideImage.src = item.images[currentSlide];
+        slideImage.alt = `${item.title} - photo ${currentSlide + 1}`;
+        dotsContainer.innerHTML = "";
+
+        item.images.forEach((_, dotIndex) => {
+          const dot = document.createElement("button");
+          dot.type = "button";
+          dot.className = "h-2 rounded-full transition-all " +
+            (dotIndex === currentSlide ? "w-5 bg-white" : "w-2 bg-white/70");
+          dot.setAttribute("aria-label", `Show photo ${dotIndex + 1}`);
+          dot.addEventListener("click", () => {
+            currentSlide = dotIndex;
+            updateCarousel();
+          });
+          dotsContainer.appendChild(dot);
+        });
+      }
+
+      card.querySelector(".creation-prev").addEventListener("click", () => {
+        currentSlide = (currentSlide - 1 + item.images.length) % item.images.length;
+        updateCarousel();
+      });
+
+      card.querySelector(".creation-next").addEventListener("click", () => {
+        currentSlide = (currentSlide + 1) % item.images.length;
+        updateCarousel();
+      });
+
+      card.querySelector(".creation-explore").addEventListener("click", () => {
+        openCreationModal(item);
+      });
+
+      updateCarousel();
+    });
+
+    function openCreationModal(item) {
+      creationModalTitle.textContent = item.title;
+      creationModalDescription.textContent = item.id === "temples"
+        ? "Explore selected temple projects completed by Meet Sompura Art."
+        : "Browse photographs from our collection.";
+      creationModalContent.innerHTML = "";
+
+      if (item.id === "temples") {
+        templeProjects.forEach((project, index) => {
+          const projectSection = document.createElement("article");
+          projectSection.className = "py-8 sm:py-10 border-b border-gold/25";
+
+          projectSection.innerHTML = `
+            <div class="flex items-start gap-4 mb-4">
+              <span class="font-serif text-3xl sm:text-4xl text-gold">${String(index + 1).padStart(2, "0")}</span>
+              <div>
+                <h3 class="font-serif text-xl sm:text-2xl font-bold text-maroon">${project.name}</h3>
+                <p class="text-xs uppercase tracking-widest text-gold mt-2">${project.location}</p>
+              </div>
+            </div>
+            <p class="text-sm text-charcoal/75 leading-relaxed max-w-3xl mb-5">${project.description}</p>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-3 project-gallery">
+              ${project.images.map((src, photoIndex) => `
+                <button type="button" class="overflow-hidden rounded-xl bg-white aspect-[4/3]" data-photo-index="${photoIndex}">
+                  <img src="${src}" alt="${project.name} - photo ${photoIndex + 1}" class="w-full h-full object-cover hover:scale-105 transition duration-500" loading="lazy">
+                </button>
+              `).join("")}
+            </div>
+          `;
+
+          projectSection.querySelectorAll(".project-gallery button").forEach((button) => {
+            button.addEventListener("click", () => {
+              openCreationLightbox(project.images, Number(button.dataset.photoIndex));
+            });
+          });
+
+          creationModalContent.appendChild(projectSection);
+        });
+      } else {
+        const galleryImages = item.gallery || item.images;
+        const gallery = document.createElement("div");
+        gallery.className = "grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-5";
+
+        galleryImages.forEach((src, index) => {
+          const photoButton = document.createElement("button");
+          photoButton.type = "button";
+          photoButton.className = "overflow-hidden rounded-xl bg-white aspect-[4/3] shadow-sm";
+          photoButton.innerHTML = `
+            <img src="${src}" alt="${item.title} - photo ${index + 1}" class="w-full h-full object-cover hover:scale-105 transition duration-500" loading="lazy">
+          `;
+          photoButton.addEventListener("click", () => openCreationLightbox(galleryImages, index));
+          gallery.appendChild(photoButton);
+        });
+
+        creationModalContent.appendChild(gallery);
+      }
+
+      creationModal.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeCreationModal() {
+      creationModal.classList.add("hidden");
+      document.body.style.overflow = "";
+      closeCreationLightbox();
+    }
+
+    function openCreationLightbox(images, index) {
+      lightboxImages = images;
+      lightboxIndex = index;
+      updateCreationLightbox();
+      creationLightbox.classList.remove("hidden");
+      creationLightbox.classList.add("flex");
+    }
+
+    function updateCreationLightbox() {
+      creationLightboxImage.src = lightboxImages[lightboxIndex];
+      creationLightboxCount.textContent = `${lightboxIndex + 1} / ${lightboxImages.length}`;
+    }
+
+    function changeLightboxImage(direction) {
+      if (!lightboxImages.length) return;
+      lightboxIndex = (lightboxIndex + direction + lightboxImages.length) % lightboxImages.length;
+      updateCreationLightbox();
+    }
+
+    function closeCreationLightbox() {
+      creationLightbox.classList.add("hidden");
+      creationLightbox.classList.remove("flex");
+    }
+
+    creationLightbox.addEventListener("click", (event) => {
+      if (event.target === creationLightbox) closeCreationLightbox();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (creationLightbox.classList.contains("hidden")) return;
+      if (event.key === "ArrowRight") changeLightboxImage(1);
+      if (event.key === "ArrowLeft") changeLightboxImage(-1);
+      if (event.key === "Escape") closeCreationLightbox();
+    });
+
+    // About Us separate-view modal.
+    // Expose these functions on window because the navbar and preview use inline onclick.
+    const aboutModal = document.getElementById('aboutModal');
+
+    function openAboutModal() {
+      if (!aboutModal) return;
+      aboutModal.classList.remove('hidden');
+      document.body.classList.add('modal-open');
+      aboutModal.scrollTop = 0;
+      closeMobileMenu();
+    }
+
+    function closeAboutModal() {
+      if (!aboutModal) return;
+      aboutModal.classList.add('hidden');
+      document.body.classList.remove('modal-open');
+    }
+    // Navigate from About Us to the requested homepage section.
+    function navigateFromAbout(target) {
+
+      // Close About Us first.
+      closeAboutModal();
+
+      // Close mobile navigation if it is open.
+      closeMobileMenu();
+
+      // Scroll to the selected homepage section.
+      requestAnimationFrame(() => {
+
+        const destination = document.querySelector(target);
+
+        if (destination) {
+          destination.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+
+      });
+
+    }
+
+    function closeMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const button = document.getElementById('menuButton');
+      if (menu) menu.classList.add('hidden');
+      if (button) button.setAttribute('aria-expanded', 'false');
+    }
+
+    window.openAboutModal = openAboutModal;
+    window.closeAboutModal = closeAboutModal;
+    window.closeMobileMenu = closeMobileMenu;
+    window.navigateFromAbout = navigateFromAbout;
+
+    const openAboutButton = document.getElementById('openAboutModal');
+    if (openAboutButton) {
+      openAboutButton.addEventListener('click', openAboutModal);
+    }
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && aboutModal && !aboutModal.classList.contains('hidden')) {
+        closeAboutModal();
+      }
+    });
+
     // Mobile navigation
     const menuButton = document.getElementById('menuButton');
     const mobileMenu = document.getElementById('mobileMenu');
@@ -703,4 +1809,5 @@ document.addEventListener("DOMContentLoaded", function () {
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 </body>
+
 </html>
