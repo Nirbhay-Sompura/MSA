@@ -374,6 +374,22 @@
       });
 
     });
+    // Handle photographs inside dynamically created material modal cards
+    const materialModalContent = document.getElementById("materialModalContent");
+
+    if (materialModalContent) {
+
+      materialModalContent.addEventListener("click", function (event) {
+
+        const img = event.target.closest(".material-card img");
+
+        if (!img) return;
+
+        openImageLightbox(img);
+
+      });
+
+    }
 
     // Close using X button
     closeButton.addEventListener("click", closeImageLightbox);
@@ -1369,7 +1385,16 @@
       // Open material photos using the shared history-aware lightbox.
       materialModalContent.addEventListener('click', (event) => {
 
-        const img = event.target.closest('.material-card img');
+        // Open material photos using the shared history-aware lightbox.
+        materialModalContent.addEventListener('click', (event) => {
+
+          const img = event.target.closest('img');
+
+          if (!img || !img.closest('.material-card')) return;
+
+          openImageLightbox(img);
+
+        });
         if (!img) return;
 
         openImageLightbox(img);
