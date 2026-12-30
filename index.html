@@ -12,7 +12,8 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet">
 
   <script>
@@ -25,7 +26,7 @@
             gold: '#C6923A', goldLight: '#E5BE73', charcoal: '#22201E'
           },
           fontFamily: {
-            serif: ['Georgia', 'Times New Roman', 'serif'],
+            serif: ['Cormorant Garamond', 'serif'],
             sans: ['Plus Jakarta Sans', 'sans-serif']
           }
         }
@@ -39,7 +40,7 @@
 
     /* Main page headings */
     h1 {
-      font-family: Georgia, "Times New Roman", serif !important;
+      font-family: "Cormorant Garamond", serif !important;
       font-weight: 700 !important;
     }
 
@@ -49,7 +50,7 @@
     h4,
     h5,
     h6 {
-      font-family: Georgia, "Times New Roman", serif !important;
+      font-family: "Cormorant Garamond", serif !important;
       font-weight: 400;
     }
 
@@ -144,7 +145,7 @@
 
     .heritage-card h4 {
       color: #6B2418;
-      font-family: Georgia, "Times New Roman", serif;
+      font-family: "Cormorant Garamond", serif;
       font-size: 1.25rem;
       font-weight: 400;
     }
@@ -225,7 +226,7 @@
 
     .temple-style-card h4 {
       color: #6B2418;
-      font-family: Georgia, "Times New Roman", serif;
+      font-family: "Cormorant Garamond", serif;
       font-size: 18px;
       font-weight: 400;
     }
@@ -279,7 +280,7 @@
 
     .service-card h3 {
       color: #6B2418;
-      font-family: Georgia, "Times New Roman", serif;
+      font-family: "Cormorant Garamond", serif;
       font-weight: 600;
       font-size: 17px;
       line-height: 1.4;
@@ -379,7 +380,8 @@
   <!-- HEADER: brand returns to homepage; Materials and Craftsmanship stay off the main nav -->
   <header class="sticky top-0 z-50 bg-sandstone/95 backdrop-blur border-b border-gold/25 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-20 flex items-center justify-between gap-4">
-      <a href="#home" class="flex items-center gap-3 shrink-0" aria-label="Meet Sompura Art homepage">
+      <a href="#home" onclick="navigateFromAbout('#home'); return false;" class="flex items-center gap-3 shrink-0"
+        aria-label="Meet Sompura Art homepage">
         <span
           class="w-10 h-10 sm:w-11 sm:h-11 rounded-lg bg-maroon flex items-center justify-center text-goldLight shadow-sm">
           <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
@@ -399,13 +401,28 @@
         </span>
       </a>
 
+
       <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-charcoal/85"
         aria-label="Main navigation">
-        <a href="#" onclick="openAboutModal(); return false;" class="nav-link">About Us</a>
-        <a href="#what-we-do" class="nav-link">What We Do</a>
-        <a href="#creations" class="nav-link">Our Creations</a>
-        <a href="#contact" class="nav-link">Contact Us</a>
+
+        <a href="#" onclick="openAboutModal(); return false;" class="nav-link">
+          About Us
+        </a>
+
+        <a href="#what-we-do" onclick="navigateFromAbout('#what-we-do'); return false;" class="nav-link">
+          What We Do
+        </a>
+
+        <a href="#creations" onclick="navigateFromAbout('#creations'); return false;" class="nav-link">
+          Our Creations
+        </a>
+
+        <a href="#contact" onclick="navigateFromAbout('#contact'); return false;" class="nav-link">
+          Contact Us
+        </a>
+
       </nav>
+
 
       <a href="#contact"
         class="hidden sm:inline-flex bg-maroon hover:bg-maroonDark text-white text-sm font-semibold px-4 py-2.5 rounded-lg shadow-sm transition">Get
@@ -422,13 +439,27 @@
     <nav id="mobileMenu" class="hidden md:hidden border-t border-gold/20 bg-sandstone px-4 py-3"
       aria-label="Mobile navigation">
       <div class="max-w-7xl mx-auto flex flex-col gap-1 text-sm font-semibold">
+
         <a href="#" onclick="openAboutModal(); closeMobileMenu(); return false;"
           class="mobile-link rounded-lg px-3 py-3 hover:bg-sandstoneDark">
           About Us
         </a>
-        <a href="#what-we-do" class="mobile-link rounded-lg px-3 py-3 hover:bg-sandstoneDark">What We Do</a>
-        <a href="#creations" class="mobile-link rounded-lg px-3 py-3 hover:bg-sandstoneDark">Our Creations</a>
-        <a href="#contact" class="mobile-link rounded-lg px-3 py-3 hover:bg-sandstoneDark">Contact Us</a>
+
+        <a href="#what-we-do" onclick="navigateFromAbout('#what-we-do'); return false;"
+          class="mobile-link rounded-lg px-3 py-3 hover:bg-sandstoneDark">
+          What We Do
+        </a>
+
+        <a href="#creations" onclick="navigateFromAbout('#creations'); return false;"
+          class="mobile-link rounded-lg px-3 py-3 hover:bg-sandstoneDark">
+          Our Creations
+        </a>
+
+        <a href="#contact" onclick="navigateFromAbout('#contact'); return false;"
+          class="mobile-link rounded-lg px-3 py-3 hover:bg-sandstoneDark">
+          Contact Us
+        </a>
+
       </div>
     </nav>
   </header>
@@ -438,8 +469,10 @@
     <section id="home" class="py-12 sm:py-16 lg:py-20 bg-white border-b border-gold/20">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         <div class="lg:col-span-6 space-y-4 sm:space-y-5">
-          <h1 class="font-sans text-3xl sm:text-5xl lg:text-[50px] text-maroon leading-[1.18]">Temple Construction &amp;
-            Stone Craft</h1>
+          <h1 class="font-serif text-3xl sm:text-5xl lg:text-[50px] text-maroon leading-[1.18]">
+            TEMPLE CONSTRUCTION &amp;
+            STONE CRAFT
+          </h1>
           <p class="text-justify text-base sm:text-lg text-charcoal/80 leading-relaxed max-w-2xl">
             From complete <strong>temple construction and planning</strong> to customised <strong>home temples, murtis,
               stone and nameplates</strong>, we bring your ideas to life. We also provide <strong>AutoCAD 2D drawings,
@@ -517,40 +550,6 @@
     <div id="aboutModal" class="fixed top-20 inset-x-0 bottom-0 z-[40] hidden bg-sandstone overflow-y-auto"
       role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle">
       <div class="min-h-full">
-        <!-- ABOUT US NAVIGATION BAR -->
-        <div class="sticky top-0 z-30 bg-sandstone/95 backdrop-blur border-b border-gold/25 shadow-sm">
-
-          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
-
-            <!-- BRAND: CLICK TO RETURN HOME -->
-            <a href="#home" onclick="navigateFromAbout('#home'); return false;"
-              class="text-maroon font-bold text-sm sm:text-lg tracking-wide" aria-label="Meet Sompura Art - Homepage">
-
-              MEET SOMPURA ART
-
-            </a>
-
-            <!-- ABOUT US NAVIGATION LINKS -->
-            <nav class="flex flex-wrap items-center gap-4 sm:gap-7 text-xs sm:text-sm font-semibold text-charcoal/85"
-              aria-label="About Us navigation">
-
-              <a href="#what-we-do" onclick="navigateFromAbout('#what-we-do'); return false;" class="nav-link">
-                What We Do
-              </a>
-
-              <a href="#creations" onclick="navigateFromAbout('#creations'); return false;" class="nav-link">
-                Our Creations
-              </a>
-
-              <a href="#contact" onclick="navigateFromAbout('#contact'); return false;" class="nav-link">
-                Contact Us
-              </a>
-
-            </nav>
-
-          </div>
-
-        </div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
           <div class="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
             <span class="text-xs font-bold uppercase tracking-widest text-gold">Our Roots • Our Work</span>
@@ -564,13 +563,15 @@
                 <p class="text-[11px] uppercase tracking-[.2em] text-gold font-bold">A living architectural tradition
                 </p>
                 <h3 class="font-serif text-3xl sm:text-4xl text-maroon font-bold mt-1">The Sompura Community</h3>
-                <p class="text-justify about-copy text-sm sm:text-base text-charcoal/80 mt-3">The Sompuras are a traditional
+                <p class="text-justify about-copy text-sm sm:text-base text-charcoal/80 mt-3">The Sompuras are a
+                  traditional
                   community of temple architects and master craftspeople from western India, with historic roots
                   associated with Prabhas Patan (Somnath) in Gujarat. Across generations, many Sompura families have
                   carried forward knowledge of temple planning, proportions, stone carving and the principles found in
                   Vastu and Shilpa Shastra. Their work has never been only about building with stone: it brings together
                   design, craftsmanship, devotion and the needs of the people who use a temple.</p>
-                <p class="text-justify about-copy text-sm sm:text-base text-charcoal/80 mt-3">Today, this tradition continues in a
+                <p class="text-justify about-copy text-sm sm:text-base text-charcoal/80 mt-3">Today, this tradition
+                  continues in a
                   changing world. Architects and craftspeople combine inherited knowledge with contemporary drawings,
                   engineering, digital design and modern construction methods. The practice is not frozen in the past;
                   it adapts while keeping the character and meaning of traditional temple architecture in view.</p>
@@ -682,7 +683,8 @@
                 </div>
                 <div class="mt-5 rounded-xl bg-white/75 border border-gold/20 p-4 sm:p-5">
                   <h4 class="font-serif text-xl text-maroon font-bold">What is being built today?</h4>
-                  <p class="text-justify text-sm text-charcoal/75 mt-2 leading-relaxed">There is no single style that is “the trend”
+                  <p class="text-justify text-sm text-charcoal/75 mt-2 leading-relaxed">There is no single style that is
+                    “the trend”
                     across India. New temples commonly draw on Nagara and Maru-Gurjara forms in the north and west,
                     Dravida forms in the south, and established Jain, Swaminarayan and other regional traditions. Many
                     projects adapt these languages to present-day requirements using CAD drawings, 3D visualisation,
@@ -695,15 +697,18 @@
                   <p class="text-[11px] uppercase tracking-[.2em] text-gold font-bold">From tradition to today's work
                   </p>
                   <h3 class="font-serif text-3xl sm:text-4xl text-maroon font-bold mt-1">Meet Sompura Art</h3>
-                  <p class="text-justify about-copy text-sm sm:text-base text-charcoal/80 mt-3">Meet Sompura Art is a family-led firm
+                  <p class="text-justify about-copy text-sm sm:text-base text-charcoal/80 mt-3">Meet Sompura Art is a
+                    family-led firm
                     based in the Antaliya–Bilimora area of Navsari district, Gujarat. The website records a family
                     legacy dating to 1975, with a workshop serving customers from the region and beyond. The work brings
                     traditional stone and temple craftsmanship together with practical design and project support.</p>
-                  <p class="text-justify about-copy text-sm sm:text-base text-charcoal/80 mt-3">Today, the firm works on temple
+                  <p class="text-justify about-copy text-sm sm:text-base text-charcoal/80 mt-3">Today, the firm works on
+                    temple
                     construction and planning, custom home mandirs, murtis and stone articles, stone and glass
                     nameplates, and decorative elements in cement, GRC and FRP. It also offers AutoCAD 2D drawings, 3D
                     views and project supervision—helping customers move from an initial idea to a finished product.</p>
-                  <p class="text-justify about-copy text-sm sm:text-base text-charcoal/80 mt-3">The aim is straightforward:
+                  <p class="text-justify about-copy text-sm sm:text-base text-charcoal/80 mt-3">The aim is
+                    straightforward:
                     understand each customer's requirement, suggest suitable designs and materials, and deliver
                     carefully crafted work with clear communication.</p>
                 </div>
@@ -732,18 +737,21 @@
               <div class="mt-8">
                 <h3 class="font-serif text-2xl sm:text-3xl text-maroon font-bold">Landmark references in the Sompura
                   tradition</h3>
-                <p class="text-justify text-sm text-charcoal/70 mt-1 max-w-3xl">These are notable references connected with the wider
+                <p class="text-justify text-sm text-charcoal/70 mt-1 max-w-3xl">These are notable references connected
+                  with the wider
                   Sompura architectural tradition—not a claim that they were executed by Meet Sompura Art.</p>
                 <div class="grid sm:grid-cols-2 gap-3 mt-4">
                   <article class="heritage-card">
                     <h4>Somnath Temple, Gujarat</h4>
-                    <p class="text-justify text-sm text-charcoal/75 mt-2">The modern reconstruction of Somnath, inaugurated in 1951,
+                    <p class="text-justify text-sm text-charcoal/75 mt-2">The modern reconstruction of Somnath,
+                      inaugurated in 1951,
                       is closely associated with Sompura architect Prabhashankar Oghadbhai Sompura, who served as its
                       chief architect.</p>
                   </article>
                   <article class="heritage-card">
                     <h4>Ram Mandir, Ayodhya</h4>
-                    <p class="text-justify text-sm text-charcoal/75 mt-2">The temple's traditional Nagara-style design is associated
+                    <p class="text-justify text-sm text-charcoal/75 mt-2">The temple's traditional Nagara-style design
+                      is associated
                       with veteran Sompura temple architect Chandrakant B. Sompura and his family's architectural
                       practice.</p>
                   </article>
@@ -854,7 +862,7 @@
 
           <div class="lg:col-span-8 grid sm:grid-cols-3 gap-3">
 
-            <div class="rounded-xl border border-gold/20 bg-white p-4 shadow-sm">
+            <div class="service-card rounded-xl border border-gold/20 bg-white p-4 shadow-sm">
               <span class="text-xs font-bold text-gold tracking-wider">01</span>
               <h3 class="font-semibold text-maroon text-sm mt-2">Vision &amp; Plan</h3>
               <p class="text-justify text-xs leading-relaxed text-charcoal/70 mt-1.5">
@@ -862,7 +870,7 @@
               </p>
             </div>
 
-            <div class="rounded-xl border border-gold/20 bg-white p-4 shadow-sm">
+            <div class="service-card rounded-xl border border-gold/20 bg-white p-4 shadow-sm">
               <span class="text-xs font-bold text-gold tracking-wider">02</span>
               <h3 class="font-semibold text-maroon text-sm mt-2">Architectural Designing &amp; 3D Lookout</h3>
               <p class="text-justify text-xs leading-relaxed text-charcoal/70 mt-1.5">
@@ -870,7 +878,7 @@
               </p>
             </div>
 
-            <div class="rounded-xl border border-gold/20 bg-white p-4 shadow-sm">
+            <div class="service-card rounded-xl border border-gold/20 bg-white p-4 shadow-sm">
               <span class="text-xs font-bold text-gold tracking-wider">03</span>
               <h3 class="font-semibold text-maroon text-sm mt-2">Selection of Material</h3>
               <p class="text-justify text-xs leading-relaxed text-charcoal/70 mt-1.5">
@@ -878,7 +886,7 @@
               </p>
             </div>
 
-            <div class="rounded-xl border border-gold/20 bg-white p-4 shadow-sm">
+            <div class="service-card rounded-xl border border-gold/20 bg-white p-4 shadow-sm">
               <span class="text-xs font-bold text-gold tracking-wider">04</span>
               <h3 class="font-semibold text-maroon text-sm mt-2">Execution Accordingly</h3>
               <p class="text-justify text-xs leading-relaxed text-charcoal/70 mt-1.5">
@@ -886,7 +894,7 @@
               </p>
             </div>
 
-            <div class="rounded-xl border border-gold/20 bg-white p-4 shadow-sm">
+            <div class="service-card rounded-xl border border-gold/20 bg-white p-4 shadow-sm">
               <span class="text-xs font-bold text-gold tracking-wider">05</span>
               <h3 class="font-semibold text-maroon text-sm mt-2">Deliver &amp; Support</h3>
               <p class="text-justify text-xs leading-relaxed text-charcoal/70 mt-1.5">
@@ -1224,7 +1232,7 @@
 
       .material-card h4 {
         color: #6b2635;
-        font-family: Georgia, "Times New Roman", serif;
+        font-family: "Cormorant Garamond", serif;
         font-size: 14px;
         font-weight: 400;
         padding: 10px 11px 3px;
@@ -1286,16 +1294,25 @@
             fullCard.classList.remove('material-extra', 'hidden');
             materialModalContent.appendChild(fullCard);
           });
-
+          history.pushState({ msaSite: true, view: 'materials' }, '', '#materials');
           materialModal.classList.remove('hidden');
           document.body.style.overflow = 'hidden';
         });
       });
 
       function closeMaterialModal() {
-        materialModal.classList.add('hidden');
-        document.body.style.overflow = '';
-      }
+    if (
+        history.state &&
+        history.state.msaSite &&
+        history.state.view === 'materials'
+    ) {
+        history.back();
+        return;
+    }
+
+    materialModal.classList.add('hidden');
+    document.body.style.overflow = '';
+}
 
       // Keep image preview working for both the original cards and modal copies.
       materialModalContent.addEventListener('click', (event) => {
@@ -1606,6 +1623,7 @@
     });
 
     function openCreationModal(item) {
+      history.pushState({ msaSite: true, view: 'creations' }, '', '#creations');
       creationModalTitle.textContent = item.title;
       creationModalDescription.textContent = item.id === "temples"
         ? "Explore selected temple projects completed by Meet Sompura Art."
@@ -1667,10 +1685,19 @@
     }
 
     function closeCreationModal() {
-      creationModal.classList.add("hidden");
-      document.body.style.overflow = "";
-      closeCreationLightbox();
+    if (
+        history.state &&
+        history.state.msaSite &&
+        history.state.view === 'creations'
+    ) {
+        history.back();
+        return;
     }
+
+    creationModal.classList.add('hidden');
+    document.body.style.overflow = '';
+    closeCreationLightbox();
+}
 
     function openCreationLightbox(images, index) {
       lightboxImages = images;
@@ -1711,7 +1738,16 @@
     // Expose these functions on window because the navbar and preview use inline onclick.
     const aboutModal = document.getElementById('aboutModal');
 
-    function openAboutModal() {
+    let handlingSitePopState = false;
+
+    // Keep a website history entry so a phone/browser back gesture navigates
+    // within the site instead of immediately leaving the page.
+    if (!history.state || !history.state.msaSite) {
+      history.replaceState({ msaSite: true, view: 'home', target: location.hash || '#home' }, '', location.href);
+      history.pushState({ msaSite: true, view: 'home', target: location.hash || '#home' }, '', location.href);
+    }
+
+    function showAboutModal() {
       if (!aboutModal) return;
       aboutModal.classList.remove('hidden');
       document.body.classList.add('modal-open');
@@ -1719,11 +1755,89 @@
       closeMobileMenu();
     }
 
-    function closeAboutModal() {
+    function openAboutModal() {
       if (!aboutModal) return;
-      aboutModal.classList.add('hidden');
-      document.body.classList.remove('modal-open');
+      if (!(history.state && history.state.msaSite && history.state.view === 'about')) {
+        history.pushState({ msaSite: true, view: 'about' }, '', '#about-us');
+      }
+      showAboutModal();
     }
+
+    function closeAboutModal() {
+    if (
+        history.state &&
+        history.state.msaSite &&
+        history.state.view === 'about'
+    ) {
+        history.back();
+        return;
+    }
+
+    aboutModal.classList.add('hidden');
+    document.body.classList.remove('modal-open');
+}
+
+    wwindow.addEventListener('popstate', (event) => {
+
+    const state = event.state;
+
+    // Close all separate views first
+    aboutModal.classList.add('hidden');
+    creationModal.classList.add('hidden');
+    materialModal.classList.add('hidden');
+
+    document.body.classList.remove('modal-open');
+    document.body.style.overflow = '';
+
+    closeCreationLightbox();
+
+    // Reopen the view represented by the previous history entry
+    if (state && state.msaSite) {
+
+        if (state.view === 'about') {
+            aboutModal.classList.remove('hidden');
+            document.body.classList.add('modal-open');
+        }
+
+        else if (state.view === 'creations') {
+            creationModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        else if (state.view === 'materials') {
+            materialModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        else if (state.target) {
+            const destination = document.querySelector(state.target);
+
+            if (destination) {
+                destination.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        }
+    }
+
+});
+
+    // Give each in-page navigation its own history step. This makes browser
+    // Back and mobile swipe-back move through visited sections naturally.
+    document.addEventListener('click', (event) => {
+      const link = event.target.closest('a[href^="#"]');
+      if (!link || link.hasAttribute('data-no-history')) return;
+      if (link.getAttribute('onclick') && link.getAttribute('onclick').includes('openAboutModal')) return;
+      const target = link.getAttribute('href');
+      if (!target || target === '#') return;
+      const destination = document.querySelector(target);
+      if (!destination) return;
+      event.preventDefault();
+      history.pushState({ msaSite: true, view: 'home', target }, '', target);
+      if (typeof closeMobileMenu === 'function') closeMobileMenu();
+      destination.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
     // Navigate from About Us to the requested homepage section.
     function navigateFromAbout(target) {
 
@@ -1796,7 +1910,7 @@
       const location = document.getElementById('projectLocation').value.trim();
       const details = document.getElementById('projectDetails').value.trim();
       const message = [
-        'Namaste Meet Sompura Art, I would like to make an inquiry.',
+        'Hello Meet Sompura Art, I would like to make an inquiry.',
         '', 'Name: ' + name,
         'Phone: ' + phone,
         'Requirement: ' + requirement,
