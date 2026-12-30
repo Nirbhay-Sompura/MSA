@@ -325,44 +325,82 @@
     const previewTitle = document.getElementById("lightboxTitle");
     const closeButton = document.getElementById("closeLightbox");
 
-    // Select material gallery images and temple-style images in About Us.
-    const previewImages = document.querySelectorAll(".material-card img, .temple-style-card img");
+    const previewImages = document.querySelectorAll(
+      ".material-card img, .temple-style-card img"
+    );
+
+    // Open image preview and create one browser history entry
+    function openImageLightbox(img) {
+
+      previewImage.src = img.src;
+      previewImage.alt = img.alt;
+      previewTitle.textContent = img.alt;
+
+      history.pushState(
+        {
+          ...(history.state || {}),
+          msaImageLightbox: true,
+          imageSrc: img.src,
+          imageAlt: img.alt
+        },
+        "",
+        location.href
+      );
+
+      lightbox.style.display = "flex";
+      document.body.style.overflow = "hidden";
+    }
+
+    // Close image using browser history
+    function closeImageLightbox() {
+
+      if (history.state && history.state.msaImageLightbox) {
+        history.back();
+        return;
+      }
+
+      lightbox.style.display = "none";
+
+      document.body.style.overflow =
+        document.body.classList.contains("modal-open") ? "hidden" : "";
+    }
 
     previewImages.forEach(function (img) {
+
       img.style.cursor = "zoom-in";
 
       img.addEventListener("click", function () {
-        previewImage.src = img.src;
-        previewImage.alt = img.alt;
-        previewTitle.textContent = img.alt;
-        lightbox.style.display = "flex";
-        document.body.style.overflow = "hidden";
+        openImageLightbox(img);
       });
+
     });
 
     // Close using X button
-    closeButton.addEventListener("click", function () {
-      lightbox.style.display = "none";
-      document.body.style.overflow = document.body.classList.contains("modal-open") ? "hidden" : "";
-    });
+    closeButton.addEventListener("click", closeImageLightbox);
 
     // Close by clicking outside the image
     lightbox.addEventListener("click", function (event) {
+
       if (event.target === lightbox) {
-        lightbox.style.display = "none";
-        document.body.style.overflow = document.body.classList.contains("modal-open") ? "hidden" : "";
+        closeImageLightbox();
       }
+
     });
 
     // Close using Escape key
     document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") {
-        lightbox.style.display = "none";
-        document.body.style.overflow = document.body.classList.contains("modal-open") ? "hidden" : "";
+
+      if (event.key === "Escape" &&
+        lightbox.style.display === "flex") {
+
+        closeImageLightbox();
+
       }
+
     });
 
   });
+
   function closeMobileMenu() {
     const mobileMenu = document.getElementById('mobileMenu');
     const menuButton = document.getElementById('menuButton');
@@ -1274,7 +1312,33 @@
       const materialModalTitle = document.getElementById('materialModalTitle');
       const materialModalDescription = document.getElementById('materialModalDescription');
       const materialModalContent = document.getElementById('materialModalContent');
+      function openMaterialModal(title, description, group, addHistory = true) {
 
+        materialModalTitle.textContent = title;
+        materialModalDescription.textContent = description;
+        materialModalContent.innerHTML = '';
+
+        group.querySelectorAll('.material-card').forEach((card) => {
+          const fullCard = card.cloneNode(true);
+          fullCard.classList.remove('material-extra', 'hidden');
+          materialModalContent.appendChild(fullCard);
+        });
+
+        if (addHistory) {
+          history.pushState(
+            {
+              msaSite: true,
+              view: 'materials',
+              categoryTitle: title
+            },
+            '',
+            '#materials'
+          );
+        }
+
+        materialModal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
       document.querySelectorAll('.material-toggle').forEach((button) => {
         button.addEventListener('click', () => {
           const group = button.closest('.material-group');
@@ -1284,45 +1348,32 @@
           const description = group.querySelector('.mb-4 p')?.textContent.trim() ||
             'Explore the materials and elements we use in our projects.';
 
-          materialModalTitle.textContent = title;
-          materialModalDescription.textContent = description;
-          materialModalContent.innerHTML = '';
-
-          // Copy every item from this category into the separate portfolio-style view.
-          group.querySelectorAll('.material-card').forEach((card) => {
-            const fullCard = card.cloneNode(true);
-            fullCard.classList.remove('material-extra', 'hidden');
-            materialModalContent.appendChild(fullCard);
-          });
-          history.pushState({ msaSite: true, view: 'materials' }, '', '#materials');
-          materialModal.classList.remove('hidden');
-          document.body.style.overflow = 'hidden';
+          openMaterialModal(title, description, group, true);
         });
       });
 
       function closeMaterialModal() {
-    if (
-        history.state &&
-        history.state.msaSite &&
-        history.state.view === 'materials'
-    ) {
-        history.back();
-        return;
-    }
+        if (
+          history.state &&
+          history.state.msaSite &&
+          history.state.view === 'materials'
+        ) {
+          history.back();
+          return;
+        }
 
-    materialModal.classList.add('hidden');
-    document.body.style.overflow = '';
-}
+        materialModal.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
 
-      // Keep image preview working for both the original cards and modal copies.
+      // Open material photos using the shared history-aware lightbox.
       materialModalContent.addEventListener('click', (event) => {
+
         const img = event.target.closest('.material-card img');
         if (!img) return;
-        const lightbox = document.getElementById('imageLightbox');
-        document.getElementById('lightboxImage').src = img.src;
-        document.getElementById('lightboxImage').alt = img.alt;
-        document.getElementById('lightboxTitle').textContent = img.alt;
-        lightbox.style.display = 'flex';
+
+        openImageLightbox(img);
+
       });
 
       document.addEventListener('keydown', (event) => {
@@ -1622,8 +1673,18 @@
       updateCarousel();
     });
 
-    function openCreationModal(item) {
-      history.pushState({ msaSite: true, view: 'creations' }, '', '#creations');
+    function openCreationModal(item, addHistory = true) {
+      if (addHistory) {
+        history.pushState(
+          {
+            msaSite: true,
+            view: 'creations',
+            collectionId: item.id
+          },
+          '',
+          '#creations'
+        );
+      }
       creationModalTitle.textContent = item.title;
       creationModalDescription.textContent = item.id === "temples"
         ? "Explore selected temple projects completed by Meet Sompura Art."
@@ -1685,24 +1746,38 @@
     }
 
     function closeCreationModal() {
-    if (
+      if (
         history.state &&
         history.state.msaSite &&
         history.state.view === 'creations'
-    ) {
+      ) {
         history.back();
         return;
+      }
+
+      creationModal.classList.add('hidden');
+      document.body.style.overflow = '';
+      closeCreationLightbox();
     }
 
-    creationModal.classList.add('hidden');
-    document.body.style.overflow = '';
-    closeCreationLightbox();
-}
-
     function openCreationLightbox(images, index) {
+
+      history.pushState(
+        {
+          ...history.state,
+          creationLightbox: true,
+          lightboxImages: images,
+          lightboxIndex: index
+        },
+        '',
+        location.href
+      );
+
       lightboxImages = images;
       lightboxIndex = index;
+
       updateCreationLightbox();
+
       creationLightbox.classList.remove("hidden");
       creationLightbox.classList.add("flex");
     }
@@ -1713,14 +1788,42 @@
     }
 
     function changeLightboxImage(direction) {
+
       if (!lightboxImages.length) return;
-      lightboxIndex = (lightboxIndex + direction + lightboxImages.length) % lightboxImages.length;
+
+      lightboxIndex =
+        (lightboxIndex + direction + lightboxImages.length) %
+        lightboxImages.length;
+
       updateCreationLightbox();
+
+      // Update the current history entry without creating a new one
+      if (history.state && history.state.creationLightbox) {
+
+        history.replaceState(
+          {
+            ...history.state,
+            lightboxIndex: lightboxIndex
+          },
+          '',
+          location.href
+        );
+
+      }
+    }
+
+    function hideCreationLightbox() {
+      creationLightbox.classList.add("hidden");
+      creationLightbox.classList.remove("flex");
     }
 
     function closeCreationLightbox() {
-      creationLightbox.classList.add("hidden");
-      creationLightbox.classList.remove("flex");
+      if (history.state && history.state.creationLightbox) {
+        history.back();
+        return;
+      }
+
+      hideCreationLightbox();
     }
 
     creationLightbox.addEventListener("click", (event) => {
@@ -1743,8 +1846,11 @@
     // Keep a website history entry so a phone/browser back gesture navigates
     // within the site instead of immediately leaving the page.
     if (!history.state || !history.state.msaSite) {
-      history.replaceState({ msaSite: true, view: 'home', target: location.hash || '#home' }, '', location.href);
-      history.pushState({ msaSite: true, view: 'home', target: location.hash || '#home' }, '', location.href);
+      history.replaceState(
+        { msaSite: true, view: 'home', target: location.hash || '#home' },
+        '',
+        location.href
+      );
     }
 
     function showAboutModal() {
@@ -1764,64 +1870,123 @@
     }
 
     function closeAboutModal() {
-    if (
+      if (
         history.state &&
         history.state.msaSite &&
         history.state.view === 'about'
-    ) {
+      ) {
         history.back();
         return;
+      }
+
+      aboutModal.classList.add('hidden');
+      document.body.classList.remove('modal-open');
     }
 
-    aboutModal.classList.add('hidden');
-    document.body.classList.remove('modal-open');
-}
+    window.addEventListener('popstate', (event) => {
 
-    wwindow.addEventListener('popstate', (event) => {
+      const state = event.state;
 
-    const state = event.state;
+      const imageLightbox = document.getElementById('imageLightbox');
+      const previewImage = document.getElementById('lightboxImage');
+      const previewTitle = document.getElementById('lightboxTitle');
 
-    // Close all separate views first
-    aboutModal.classList.add('hidden');
-    creationModal.classList.add('hidden');
-    materialModal.classList.add('hidden');
+      // Hide image preview first
+      imageLightbox.style.display = 'none';
 
-    document.body.classList.remove('modal-open');
-    document.body.style.overflow = '';
+      // Close all separate views first
+      aboutModal.classList.add('hidden');
+      creationModal.classList.add('hidden');
+      materialModal.classList.add('hidden');
 
-    closeCreationLightbox();
+      document.body.classList.remove('modal-open');
+      document.body.style.overflow = '';
 
-    // Reopen the view represented by the previous history entry
-    if (state && state.msaSite) {
+      hideCreationLightbox();
+
+      // Restore the view represented by the history entry
+      if (state && state.msaSite) {
 
         if (state.view === 'about') {
-            aboutModal.classList.remove('hidden');
-            document.body.classList.add('modal-open');
+          aboutModal.classList.remove('hidden');
+          document.body.classList.add('modal-open');
         }
 
         else if (state.view === 'creations') {
+
+          const selectedCollection = creationData.find(
+            item => item.id === state.collectionId
+          );
+
+          if (selectedCollection) {
+            openCreationModal(selectedCollection, false);
+          } else {
             creationModal.classList.remove('hidden');
             document.body.style.overflow = 'hidden';
+          }
+
         }
 
         else if (state.view === 'materials') {
-            materialModal.classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
+
+          const selectedGroup = Array.from(
+            document.querySelectorAll('.material-group')
+          ).find(group =>
+            group.querySelector('h3')?.textContent.trim() === state.categoryTitle
+          );
+
+          if (selectedGroup) {
+
+            const title = selectedGroup.querySelector('h3').textContent.trim();
+
+            const description = selectedGroup.querySelector('.mb-4 p')?.textContent.trim() ||
+              'Explore the materials and elements we use in our projects.';
+
+            openMaterialModal(title, description, selectedGroup, false);
+
+          }
+
         }
 
         else if (state.target) {
-            const destination = document.querySelector(state.target);
+          const destination = document.querySelector(state.target);
 
-            if (destination) {
-                destination.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start'
-                });
-            }
+          if (destination) {
+            destination.scrollIntoView({
+              behavior: 'smooth',
+              block: 'start'
+            });
+          }
         }
-    }
 
-});
+        // Restore Our Creations photo preview
+        if (state.creationLightbox) {
+
+          lightboxImages = state.lightboxImages;
+          lightboxIndex = state.lightboxIndex;
+
+          updateCreationLightbox();
+
+          creationLightbox.classList.remove("hidden");
+          creationLightbox.classList.add("flex");
+
+          document.body.style.overflow = "hidden";
+        }
+        // Restore image preview if this history entry represents one
+        if (state.msaImageLightbox) {
+
+          previewImage.src = state.imageSrc;
+          previewImage.alt = state.imageAlt;
+          previewTitle.textContent = state.imageAlt;
+
+          imageLightbox.style.display = 'flex';
+          document.body.style.overflow = 'hidden';
+
+        }
+
+      }
+
+    });
 
     // Give each in-page navigation its own history step. This makes browser
     // Back and mobile swipe-back move through visited sections naturally.
